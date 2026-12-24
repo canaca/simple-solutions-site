@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07090d">
-<meta name="color-scheme" content="dark">
-<title>Simple Solutions Marketing | Ads that bring high-paying clients</title>
-<meta name="description" content="Book a free call. Simple Solutions runs Meta ads for med spas, dental, legal, and home improvement, then AI for follow-up, booking, and CRM. Not ready? Get the free guide.">
-<meta property="og:title" content="Simple Solutions Marketing | Ads that bring high-paying clients">
-<meta property="og:description" content="Book a free call. Simple Solutions runs Meta ads for med spas, dental, legal, and home improvement, then AI for follow-up, booking, and CRM. Not ready? Get the free guide.">
+<meta name="theme-color" content="#F7F8F7">
+<meta name="color-scheme" content="light">
+<title>Simple Solutions Marketing | Meta ads and follow-up for high-ticket local businesses</title>
+<meta name="description" content="Book a free 20-minute call. Simple Solutions runs Meta ads for med spas, dental, legal, and home improvement businesses, then sets up instant replies, missed-call text-back, and a lead pipeline.">
+<meta property="og:title" content="Simple Solutions Marketing | Meta ads and follow-up for high-ticket local businesses">
+<meta property="og:description" content="Book a free 20-minute call. Simple Solutions runs Meta ads for med spas, dental, legal, and home improvement businesses, then sets up instant replies, missed-call text-back, and a lead pipeline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://simplesolutions.marketing/">
 <meta property="og:image" content="https://simplesolutions.marketing/assets/guide/7-ways-v5-cover.jpg">
@@ -16,14 +16,13 @@
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1350">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Simple Solutions Marketing | Ads that bring high-paying clients">
-<meta name="twitter:description" content="Book a free call. Simple Solutions runs Meta ads for med spas, dental, legal, and home improvement, then AI for follow-up, booking, and CRM. Not ready? Get the free guide.">
+<meta name="twitter:title" content="Simple Solutions Marketing | Meta ads and follow-up for high-ticket local businesses">
+<meta name="twitter:description" content="Book a free 20-minute call. Simple Solutions runs Meta ads for med spas, dental, legal, and home improvement businesses, then sets up instant replies, missed-call text-back, and a lead pipeline.">
 <meta name="twitter:image" content="https://simplesolutions.marketing/assets/guide/7-ways-v5-cover.jpg">
-<meta name="twitter:image:alt" content="Cover of the free guide, 7 Ways Local Businesses Lose Leads, from Simple Solutions Marketing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%233ee0a6'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="assets/cesar-portrait.png" as="image">
 <style>
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-sans-400.woff2") format("woff2")}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/instrument-sans-500.woff2") format("woff2")}
@@ -31,558 +30,868 @@
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/instrument-sans-700.woff2") format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-serif-400.woff2") format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/instrument-serif-400-italic.woff2") format("woff2")}
+
 :root{
-  --bg:#07090d;
-  --bg-2:#10141b;
-  --ink:#f2f5f8;
-  --lede:#e6edf4;
-  --muted:#c3ccd6;
-  --green:#3ee0a6;
-  --green-2:#9af6c8;
-  --line:rgba(255,255,255,.12);
-  --focus:#ffbf47;
-  --amber:#f0c27a;
-  --amber-ink:#241c10;
-  --ph-bg:#2a2318;
-  --ph-ink:#ffe8c7;
-  --sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --bg:#FAFAFA;
+  --surface:#FFFFFF;
+  --surface-2:#F1F4F2;
+  --line:#E6EAE8;
+  --line-2:#D5DCD9;
+  --ink:#10151C;
+  --muted:#424E5B;
+  --mint:#3ee0a6;
+  --mint-ink:#0B7A55;
+  --mint-soft:#E6FAF2;
+  --dark:#07090d;
+  --dark-2:#10141b;
+  --on-mint:#062117;
+  --focus:#0B6E4F;
+  --shadow-sm:0 1px 2px rgba(16,21,28,.04),0 4px 14px -6px rgba(16,21,28,.08);
+  --shadow-md:0 1px 2px rgba(16,21,28,.04),0 18px 40px -22px rgba(16,21,28,.22);
+  --shadow-lg:0 2px 4px rgba(16,21,28,.05),0 30px 60px -28px rgba(16,21,28,.28);
+  --r-card:22px;
+  --sans:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
   --serif:"Instrument Serif",Georgia,"Iowan Old Style",Palatino,serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
-body,h1,h2,h3,p,ul,ol,figure{margin:0}
-ul,ol{padding:0}
+body,h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
 img{max-width:100%;height:auto;display:block}
 button,input{font:inherit;color:inherit}
-a{color:var(--green-2)}
+a{color:var(--mint-ink)}
 ::selection{background:#3ee0a6;color:#062117}
 :focus{outline:none}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);background:var(--focus);color:#1a1408;font-weight:700;padding:10px 14px;border-radius:10px;z-index:80;text-decoration:none}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;border-radius:10px;z-index:90;text-decoration:none}
 .skip:focus,.skip:focus-visible{transform:none}
-.wrap{width:min(1360px,calc(100% - 32px));margin:0 auto}
-.progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:40;pointer-events:none;background:transparent}
-.progress span{display:block;height:100%;width:0;background:var(--green)}
-.site-header{position:sticky;top:0;z-index:30;background:rgba(7,9,13,.82);backdrop-filter:saturate(1.3) blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
-.bar{position:relative;display:flex;align-items:center;gap:12px;min-height:72px}
-.logo{color:#fff;text-decoration:none;font-weight:650;letter-spacing:-.03em;font-size:1.02rem;margin-right:auto;min-width:0;white-space:nowrap}
-.logo span{font-weight:450;color:var(--muted)}
-#site-nav{display:none}
-#site-nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:550;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-#site-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
-#site-nav.is-open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#0c1016;border-bottom:1px solid var(--line);padding:6px 18px 14px;z-index:35}
-#site-nav.is-open a{border-bottom:1px solid rgba(255,255,255,.06);border-radius:0;padding:14px 4px}
-.nav-toggle{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
-.nav-toggle:hover{background:rgba(255,255,255,.08)}
-a.header-cta{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:linear-gradient(180deg,#5cf0bc,#1fbf8f);color:#062117;font-weight:650;letter-spacing:-.01em;border:0;border-radius:999px;min-height:52px;padding:12px 20px;cursor:pointer;box-shadow:0 12px 30px -14px rgba(62,224,166,.8);position:relative;overflow:hidden}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+
+/* ---------- buttons ---------- */
+/* Buttons follow other-design.html: solid pill, medium weight, scale-on-hover. Fill stays Simple Solutions mint with dark text for contrast. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#3ee0a6;color:var(--on-mint);font-weight:500;letter-spacing:0;font-size:1.125rem;line-height:1.5;border:0;border-radius:999px;min-height:56px;padding:15px 32px;cursor:pointer;box-shadow:0 10px 15px -3px rgba(16,21,28,.10),0 4px 6px -4px rgba(16,21,28,.10);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.btn:hover{transform:scale(1.05);background:#34d69c;box-shadow:0 20px 25px -5px rgba(16,21,28,.10),0 8px 10px -6px rgba(16,21,28,.10)}
+.btn:active{transform:scale(.99)}
 .btn svg{flex:none}
-.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(62,224,166,.9)}
-.btn:active{transform:translateY(0)}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-130%);transition:transform .6s ease}
-.btn:hover::after{transform:translateX(130%)}
-.btn-small{min-height:44px;padding:8px 14px;font-size:.92rem;white-space:nowrap}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.28);box-shadow:none;font-weight:600}
-.btn-ghost:hover{background:rgba(255,255,255,.06);box-shadow:none}
-.btn-ghost::after{display:none}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06);padding:28px 0 48px;background-color:var(--bg);background-image:radial-gradient(1000px 560px at 85% -10%,rgba(32,201,151,.32),transparent 58%),radial-gradient(760px 520px at 8% 100%,rgba(56,89,214,.18),transparent 60%),radial-gradient(520px 380px at 55% 40%,rgba(15,118,110,.18),transparent 70%);animation:glowshift 18s ease-in-out infinite alternate}
-@keyframes glowshift{from{background-position:0 0,0 0,0 0}to{background-position:-36px 18px,28px -16px,0 14px}}
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:url("assets/grain.png") repeat}
-.hero .wrap{position:relative;z-index:2}
-.kicker{font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2);font-weight:650;margin-bottom:12px}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,5.6vw,5.15rem);line-height:.94;letter-spacing:-.035em;max-width:11em;text-wrap:balance}
-.hero h1 em{font-style:italic;color:#b8ffe2}
-.lede{margin-top:18px;max-width:38rem;color:var(--lede);font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.45}
-.offer-line{margin-top:16px;color:var(--muted);max-width:38rem}
-.free-pill{display:inline-block;margin-right:8px;padding:3px 9px;border-radius:999px;background:#12382c;color:#d9ffe8;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
-.hero-grid{display:grid;gap:28px}
-.hero-card,.guide-form,.final-form{background:rgba(12,16,22,.78);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(10px)}
-.hero-card h2{font-family:var(--serif);font-size:1.7rem;font-weight:400;letter-spacing:-.03em;margin-bottom:6px}
-form{display:grid;gap:12px}
+.btn-sm{min-height:44px;padding:8px 20px;font-size:1rem;line-height:1.5;white-space:nowrap;box-shadow:none}
+.btn-sm:hover{box-shadow:none}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:999px;border:1px solid #D1D5DB;background:#fff;color:var(--ink);font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
+.btn-outline:hover{border-color:#C4C9CE;background:#F9FAFB}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:15px 32px;border-radius:999px;border:1px solid #D1D5DB;background:#fff;color:var(--ink);font-weight:500;font-size:1.125rem;line-height:1.5;letter-spacing:0;text-decoration:none;transition:background-color .18s ease,border-color .18s ease}
+.btn-ghost:hover{background:#F9FAFB;border-color:#C4C9CE}
+.text-link{color:var(--mint-ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.3) blur(20px);-webkit-backdrop-filter:saturate(1.3) blur(20px);border-bottom:1px solid rgba(16,21,28,.06);box-shadow:0 8px 24px -20px rgba(16,21,28,.25)}
+.bar{position:relative;display:flex;align-items:center;gap:14px;min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650;letter-spacing:-.02em;font-size:1.02rem;margin-right:auto;min-height:44px;white-space:nowrap}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--dark);display:inline-grid;place-items:center;flex:none}
+.logo-mark i{width:10px;height:10px;border-radius:50%;background:var(--mint);display:block}
+.logo span.sub{font-weight:450;color:var(--muted)}
+#site-nav{display:none}
+html:not(.js) #site-nav{display:flex;flex-wrap:wrap;gap:2px}
+#site-nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:550;padding:8px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+#site-nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-toggle{min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600;font-size:.95rem}
+.header-cta{display:none}
+.js #site-nav.is-open{display:flex;flex-direction:column;position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);top:100%;background:#fff;border-bottom:1px solid var(--line);padding:6px 20px 14px;box-shadow:var(--shadow-md)}
+#site-nav.is-open a{border-radius:10px;padding:12px 6px;border-bottom:1px solid var(--line);font-size:1.02rem}
+
+/* ---------- type & sections ---------- */
+section{padding:64px 0}
+.section-white{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint-ink);font-weight:700;margin-bottom:14px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.02}
+h1 em,h2 em{font-style:italic;color:var(--mint-ink)}
+h2{font-size:clamp(2.1rem,3.8vw,3.1rem);line-height:1.08}
+h3{font-size:1.2rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.lede{font-size:clamp(1.1rem,1.5vw,1.25rem);color:var(--muted);line-height:1.6}
+.sub{font-size:1.125rem;color:var(--muted);max-width:62ch;margin-top:14px}
+.section-head{max-width:720px;margin-bottom:40px}
+.card{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(16,21,28,.06);border-radius:var(--r-card);box-shadow:0 1px 2px rgba(16,21,28,.03),0 18px 40px -26px rgba(16,21,28,.22)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:56px 0 64px;overflow:hidden;background:radial-gradient(760px 440px at 84% 6%,rgba(62,224,166,.14),transparent 64%),radial-gradient(560px 380px at 4% 96%,rgba(154,246,200,.16),transparent 62%),var(--bg)}
+.hero-glow{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero-glow .blob{position:absolute;display:block;filter:blur(46px);will-change:transform;animation:ss-float 9s ease-in-out infinite}
+.hero-glow .b1{top:14%;left:40%;width:300px;height:300px;border-radius:42% 58% 60% 40% / 50% 42% 58% 50%;background:linear-gradient(135deg,rgba(62,224,166,.55),rgba(31,191,143,.30));opacity:.34}
+.hero-glow .b2{bottom:6%;left:6%;width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,rgba(154,246,200,.75),rgba(62,224,166,.35));opacity:.42;animation-delay:-3s;animation-duration:11s}
+.hero-glow .b3{top:-6%;right:-4%;width:340px;height:340px;border-radius:58% 42% 46% 54% / 44% 56% 44% 56%;background:linear-gradient(160deg,rgba(154,246,200,.7),rgba(11,122,85,.16));opacity:.40;animation-delay:-6s;animation-duration:12s}
+@keyframes ss-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(5deg)}}
+.hero>.wrap{position:relative;z-index:1}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.hero h1{max-width:13ch;margin-bottom:20px}
+.hero .lede{max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:30px}
+.trust-line{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--muted);font-size:.98rem}
+.trust-line svg{flex:none;color:var(--mint-ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.pills li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem;color:var(--ink);font-weight:550;box-shadow:var(--shadow-sm)}
+.pills-label{margin-top:30px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.pills-label + .pills{margin-top:10px}
+
+.hero-visual{position:relative;display:grid;gap:16px}
+.portrait-card{position:relative;border-radius:24px;overflow:hidden;background:#EDEEED;border:1px solid var(--line);box-shadow:var(--shadow-lg);aspect-ratio:1/1;max-width:460px;width:100%;margin:0 auto}
+.portrait-card img{width:100%;height:100%;object-fit:cover}
+.portrait-tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;color:var(--ink);box-shadow:var(--shadow-sm)}
+
+.flow-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-md);padding:16px 16px 14px;width:100%;max-width:460px;margin:0 auto}
+.flow-title{white-space:nowrap}
+.flow-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.flow-title{font-size:.92rem;font-weight:650;display:flex;align-items:center;gap:8px}
+.flow-title .avatar{width:26px;height:26px;border-radius:8px;background:var(--dark);display:inline-grid;place-items:center}
+.flow-title .avatar i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:block}
+.example-tag{font-size:.72rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.chat{display:grid;gap:8px}
+.bubble{max-width:88%;padding:9px 12px;border-radius:16px;font-size:.9rem;line-height:1.4}
+.bubble small{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px;font-weight:600}
+.bubble.in{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:6px;justify-self:start}
+.bubble.in strong{color:var(--mint-ink)}
+.bubble.out{background:var(--dark);color:#F2F5F8;border-bottom-right-radius:6px;justify-self:end}
+.bubble.out small{color:#9af6c8}
+.flow-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.flow-steps li{font-size:.76rem;font-weight:600;color:var(--ink);background:var(--mint-soft);border-radius:999px;padding:3px 9px}
+.flow-steps li+li::before{content:"";display:none}
+
+.proof-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:.9rem;font-weight:600;color:var(--ink)}
+.proof-strip span{display:inline-flex;align-items:center;white-space:nowrap;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(16,21,28,.06);border-radius:999px;padding:7px 14px;box-shadow:var(--shadow-sm)}
+.proof-strip span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:8px;flex:none}
+
+/* ---------- glass flow showcase ---------- */
+.hero-anchor{margin-top:44px}
+.glass-flow{max-width:920px;margin:0 auto;padding:26px 28px 30px;border-radius:28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(16,21,28,.06),0 2px 4px rgba(16,21,28,.04),0 30px 60px -30px rgba(16,21,28,.30)}
+.glass-flow-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.glass-dots{display:inline-flex;gap:7px;flex:none}
+.glass-dots i{width:11px;height:11px;border-radius:50%;display:block;background:#D5DCD9}
+.glass-dots i:nth-child(2){background:#CBE9DC}
+.glass-dots i:nth-child(3){background:#9af6c8}
+.glass-flow-label{font-size:.92rem;white-space:nowrap;color:var(--muted);font-weight:550;letter-spacing:.01em}
+.glass-flow-label b{color:var(--mint-ink);font-weight:600;padding:0 2px}
+.glass-flow-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.glass-inner{background:rgba(255,255,255,.62);border:1px solid rgba(16,21,28,.06);border-radius:18px;padding:18px 18px 20px;box-shadow:0 1px 2px rgba(16,21,28,.03)}
+.glass-k{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--muted);font-weight:600;letter-spacing:.02em;margin-bottom:6px}
+.glass-k::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none}
+.glass-inner p:last-child{font-weight:600;color:var(--ink);line-height:1.45;letter-spacing:-.005em}
+.hero-anchor .proof-strip{margin-top:26px}
+
+/* ---------- problem ---------- */
+.split{display:grid;gap:40px;align-items:center}
+.problem-list{display:grid;gap:12px;margin-top:26px}
+.problem-list li{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.problem-list li svg{flex:none;margin-top:4px}
+.problem-list .bad svg{color:#B23A3A}
+.inline-link{margin-top:26px}
+
+.phone-wrap{display:grid;gap:16px;grid-template-columns:1fr;justify-items:center}
+.phone{width:100%;max-width:300px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(16,21,28,.06);border-radius:28px;box-shadow:var(--shadow-md);padding:14px 14px 16px}
+.phone-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.phone-name{font-weight:650;font-size:.98rem;white-space:nowrap}
+.phone-top .phone-label{order:-1}
+.phone.leak{background:#FBFBFB}
+.status-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+.status-row .ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.status-row.bad .ico{background:#FBEAEA;color:#B23A3A}
+.status-row.good .ico{background:var(--mint-soft);color:var(--mint-ink)}
+.status-row b{display:block;font-weight:650;font-size:.92rem}
+.status-row span{color:var(--muted);font-size:.84rem}
+.phone-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:999px;padding:3px 9px;line-height:1.4}
+.phone-label.bad{background:#FBEAEA}
+.phone-label.good{background:var(--mint-soft)}
+.phone-label.bad{color:#B23A3A}
+.phone-label.good{color:var(--mint-ink)}
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.pipeline li{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:.76rem;font-weight:650}
+.pipeline li.on{background:var(--mint-soft);border-color:#BFEFD9;color:var(--mint-ink)}
+.mock-note{font-size:.82rem;color:var(--muted);text-align:center}
+
+/* ---------- services ---------- */
+.svc-grid{display:grid;gap:18px}
+.svc{padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.svc-ico{width:46px;height:46px;border-radius:14px;background:var(--mint-soft);color:var(--mint-ink);display:grid;place-items:center}
+.svc p{color:var(--muted)}
+.svc ul{display:grid;gap:6px;margin-top:auto;padding-top:18px;border-top:1px solid #ECEFEE}
+.svc li{display:flex;gap:8px;align-items:flex-start;font-size:.95rem;color:var(--ink)}
+.svc li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);margin-top:.6em;flex:none}
+.support-note{margin-top:22px;color:var(--muted)}
+.support-note strong{color:var(--ink)}
+
+.steps{display:grid;gap:18px;counter-reset:step;margin-top:8px}
+.steps li{position:relative;padding:24px 22px 22px;counter-increment:step}
+.steps li::before{content:counter(step,decimal-leading-zero);font-family:var(--serif);font-size:2rem;color:var(--mint-ink);display:block;line-height:1;margin-bottom:12px}
+.steps p{color:var(--muted);margin-top:6px}
+.steps a{font-weight:600}
+
+/* ---------- guides ---------- */
+.guide-feature{display:grid;gap:28px;align-items:center;padding:26px;margin-bottom:28px}
+.cover-frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-md);max-width:280px;margin:0 auto;width:100%}
+.guide-feature h3{font-family:var(--serif);font-weight:400;font-size:1.9rem;letter-spacing:-.01em}
+.inside{display:grid;gap:6px 18px;margin:14px 0 20px;grid-template-columns:1fr}
+.inside li{display:flex;gap:10px;color:var(--muted);font-size:.98rem}
+.inside li b{color:var(--ink);font-weight:600}
+.inside .num{color:var(--mint-ink);font-weight:700;font-variant-numeric:tabular-nums;min-width:1.6em}
+.guide-form{display:grid;gap:12px;max-width:520px}
 .fields{display:grid;gap:12px}
-label{display:grid;gap:6px;font-size:.92rem;font-weight:600;color:var(--lede)}
-input[type="text"],input[type="email"]{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);padding:10px 12px;color:var(--ink)}
-input::placeholder{color:#b7c2ce}
+.guide-form label{display:grid;gap:6px;font-size:.92rem;font-weight:600}
+.guide-form input{width:100%;min-width:0;min-height:48px;border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink)}
+.guide-form input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.form-note{font-size:.9rem;color:var(--muted)}
+.form-status{font-size:.92rem;color:var(--ink)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-note,.form-status{color:var(--muted);font-size:1rem;font-weight:450;overflow-wrap:anywhere}
-.form-note a{overflow-wrap:anywhere}
-.form-status a{display:flex;align-items:center;min-height:44px;margin-top:6px}
-.form-actions{display:grid;gap:10px}
-.industries{margin-top:28px}
-.industries-label{color:var(--muted);font-size:.92rem;margin-bottom:10px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.pills li{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:8px 14px;color:var(--lede);font-weight:550}
-section{padding:clamp(64px,9vw,112px) 0;scroll-margin-top:84px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.4vw,3.35rem);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
-h3{font-family:var(--sans);font-weight:650;letter-spacing:-.02em;font-size:1.25rem}
-.sub{margin-top:14px;max-width:42rem;color:var(--muted);font-size:1.05rem}
-.problem-list{list-style:none;margin-top:28px;display:grid;gap:10px}
-.problem-list li{padding:16px 16px 16px 18px;border-left:2px solid var(--green);background:linear-gradient(90deg,rgba(62,224,166,.08),transparent 70%);border-radius:0 14px 14px 0;color:var(--lede)}
-.cta-band{padding:8px 0 28px;scroll-margin-top:84px}
-.cta-band-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cta-band p{color:var(--lede);max-width:36rem}
-.cta-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.cta-actions .btn{width:100%}
-.service-grid{display:grid;gap:16px;margin-top:28px}
-.service{border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));padding:22px}
-.service h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.5rem);margin:8px 0 12px}
-.service p,.service li{color:var(--muted)}
-.service ul{margin-top:16px;display:grid;gap:8px;list-style:none}
-.service li{position:relative;padding-left:18px;color:var(--lede)}
-.service li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--green)}
-.svc-index{color:var(--green-2);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.service-ads{background:linear-gradient(180deg,rgba(62,224,166,.1),rgba(255,255,255,.03));border-color:rgba(62,224,166,.45);box-shadow:0 30px 80px -46px rgba(62,224,166,.85)}
-.support-note{margin-top:16px;padding:16px 18px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);color:var(--muted)}
-.support-note strong{color:var(--lede);font-weight:650}
-.story .narrow{max-width:740px}
-.bridge{margin-top:18px;font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.35;color:var(--lede)}
-.is-placeholder{margin-top:18px;border:2px dashed var(--amber);background:var(--ph-bg);border-radius:18px;padding:16px 16px 18px}
-.flag{display:inline-block;background:var(--amber);color:var(--amber-ink);font-size:.8125rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 8px}
-.flag-ok{display:inline-block;background:#14382c;color:#d9ffe8;border:1px solid rgba(62,224,166,.45);font-size:.8125rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 8px}
-.ph{margin-top:10px;color:var(--ph-ink);font-weight:650;font-size:1.05rem}
-.proof-grid{margin-top:28px;display:grid;gap:14px}
-.proof-card{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:20px}
-.proof-card h3{margin:10px 0}
-.fact-figure{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.03em;line-height:1.15;color:#fff}
-.proof-card p{color:var(--muted);margin-top:8px}
-.proof-card.is-placeholder p.ph{color:var(--ph-ink)}
-.section-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end}
-.pause{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.pause:hover{border-color:var(--green)}
-#clients{padding-top:12px}
-.clients-intro{margin:12px 0 18px;color:var(--muted)}
-.marquee{overflow:hidden;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;width:max-content;animation:ticker 55s linear infinite}
-.marquee.is-paused .marquee-track{animation-play-state:paused}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.client-names{display:flex;list-style:none}
-.client-names li{display:flex;align-items:center;gap:1.1rem;padding:16px 1.15rem;line-height:1.15;white-space:nowrap;font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.45rem);letter-spacing:-.03em;color:#f4f7fb}
-.client-names li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none}
-.prior{margin-top:28px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.prior h3{margin-bottom:6px}
-.prior p{color:var(--lede)}
-.steps{list-style:none;display:grid;gap:14px;margin-top:28px;counter-reset:step}
-.steps li{counter-increment:step;border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(255,255,255,.03)}
-.steps li::before{content:"0" counter(step);display:block;color:var(--green-2);font-weight:750;letter-spacing:.12em;font-size:.8rem;margin-bottom:12px}
-.steps h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-bottom:8px}
-.steps p{color:var(--muted)}
-.guide-grid{display:grid;gap:28px;margin-top:28px}
-.cover-frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -36px rgba(0,0,0,.9);background:#07090d}
-.cover-frame img{width:100%;animation:ken 26s ease-in-out infinite alternate;transform-origin:center}
-@keyframes ken{from{transform:scale(1)}to{transform:scale(1.035)}}
-.cover figcaption.is-placeholder{margin-top:12px}
-.stack{list-style:none;display:grid;gap:12px;margin:16px 0 18px}
-.stack li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.stack .num{font-variant-numeric:tabular-nums;color:var(--green-2);font-weight:700;letter-spacing:.06em;padding-top:2px}
-.stack-title{color:#fff;font-weight:650}
-.stack p{color:var(--muted)}
-.final{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 50% 120%,rgba(62,224,166,.18),transparent),#0b0e13;border-top:1px solid rgba(255,255,255,.06)}
-.final .wrap{max-width:760px}
-.final h2{font-size:clamp(2.3rem,6vw,3.8rem)}
-footer{padding:28px 0 108px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
-.footer-grid{display:grid;gap:14px}
-.footer-nav{display:flex;flex-wrap:wrap;gap:4px 8px}
-.footer-nav a,footer a{color:var(--lede);display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
-.steps a{display:inline-flex;align-items:center;min-height:44px}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:32;display:flex;max-width:calc(100% - 24px)}
-.sticky-cta.is-hidden{visibility:hidden;pointer-events:none}
-.sticky-cta .btn{width:100%;min-width:0;min-height:48px;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
-@media(min-width:768px){
-  .wrap{width:min(1360px,calc(100% - 48px))}
-  .nav-toggle{display:none}
-  #site-nav,#site-nav.is-open{display:flex;flex-direction:row;position:static;background:transparent;border:0;padding:0;gap:2px}
-  #site-nav a,#site-nav.is-open a{border-bottom:0;border-radius:999px;padding:8px 10px;min-height:44px}
-  .fields{grid-template-columns:1fr 1fr}
-  .hero-card .form-actions,.guide-form .form-actions,.final-form .form-actions{grid-template-columns:1fr}
-  .cta-band .cta-actions{flex-direction:row;align-items:center;justify-content:flex-end}
-  .cta-band .cta-actions .btn{width:auto}
-  footer{padding-bottom:36px}
-  .sticky-cta{display:none}
-  .footer-grid{grid-template-columns:1.4fr .8fr;align-items:start}
-  .service-grid{grid-template-columns:1.45fr .85fr;align-items:stretch}
-  .service-ads{padding:32px 28px}
+
+.industry-title{font-size:1.05rem;font-weight:650;margin:8px 0 16px}
+.guide-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.guide-grid>.guide-card{flex:0 1 100%;min-width:0}
+.guide-card{display:flex;flex-direction:column;gap:8px;padding:20px;text-decoration:none;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;min-height:44px}
+.guide-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:#CFE9DD}
+.guide-ind{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.guide-card h4{font-size:1.12rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.guide-card p{color:var(--muted);font-size:.94rem}
+.guide-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.kw{display:inline-flex;align-items:center;gap:6px;background:var(--dark);color:#F2F5F8;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:600}
+.kw b{color:var(--mint);letter-spacing:.04em}
+.pdf-link{display:inline-flex;align-items:center;gap:4px;color:var(--mint-ink);font-weight:500;font-size:.88rem;white-space:nowrap;border:1px solid #D1D5DB;background:#fff;border-radius:999px;padding:5px 12px;transition:background-color .18s ease,border-color .18s ease}
+.guide-card:hover .pdf-link{background:#F9FAFB;border-color:#C4C9CE}
+
+/* ---------- proof & clients ---------- */
+.proof-grid{display:grid;gap:18px;margin-bottom:48px}
+.proof-card{padding:28px 26px}
+.proof-card .fact-label{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-ink);font-weight:700}
+.proof-card .fact-figure{font-family:var(--serif);font-size:clamp(2.6rem,4.5vw,3.6rem);line-height:1.05;margin:10px 0 8px;letter-spacing:-.02em}
+.proof-card p:last-child{color:var(--muted)}
+.clients-title{font-size:1.05rem;font-weight:650;margin-bottom:6px}
+.clients-intro{color:var(--muted);margin-bottom:18px}
+.client-grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.client-grid li{background:rgba(255,255,255,.78);border:1px solid rgba(16,21,28,.06);border-radius:16px;padding:16px 14px;text-align:center;font-weight:600;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;min-height:64px}
+.footnote{margin-top:18px;font-size:.86rem;color:var(--muted)}
+
+/* ---------- founder ---------- */
+.founder-grid{display:grid;gap:36px;align-items:center}
+.founder-photo{position:relative;max-width:400px;width:100%;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);aspect-ratio:1/1;background:#EDEEED}
+.founder-photo img{width:100%;height:100%;object-fit:cover}
+.founder-copy p+p{margin-top:14px}
+.founder-copy .body{color:var(--muted);font-size:1.1rem;margin-top:16px}
+.founder-meta{display:flex;align-items:center;gap:12px;margin-top:22px}
+.founder-meta .who{font-weight:650}
+.founder-meta .role{color:var(--muted);font-size:.95rem}
+
+/* ---------- final CTA (dark band) ---------- */
+.final{background:radial-gradient(700px 380px at 50% 0%,rgba(62,224,166,.18),transparent 65%),var(--dark);color:#F2F5F8;text-align:center;padding:80px 0}
+.final h2{color:#fff}
+.final h2 em{color:var(--mint)}
+.final .eyebrow{color:#9af6c8}
+.final .sub{color:#C3CCD6;margin-left:auto;margin-right:auto}
+.final .btn{margin-top:30px}
+.final .fallback{margin-top:18px;color:#C3CCD6;font-size:.98rem}
+.final .fallback a{color:#9af6c8;font-weight:600}
+
+/* ---------- footer ---------- */
+footer{background:var(--surface);border-top:1px solid var(--line);padding:48px 0 40px;color:var(--muted);font-size:.95rem}
+.footer-grid{display:grid;gap:28px}
+.footer-brand p{margin-top:10px;max-width:34ch}
+footer a{color:var(--ink);text-decoration:none;font-weight:550}
+footer a:hover{color:var(--mint-ink);text-decoration:underline;text-underline-offset:3px}
+.footer-col h3{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+.footer-col ul{display:grid;gap:4px}
+.footer-col a,.footer-col button.linklike{display:inline-flex;align-items:center;min-height:40px}
+button.linklike{background:none;border:0;padding:0;color:var(--ink);font-weight:550;cursor:pointer;text-align:left}
+button.linklike:hover{color:var(--mint-ink);text-decoration:underline;text-underline-offset:3px}
+.footer-bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.88rem}
+
+/* legal dialog */
+dialog.legal{border:1px solid var(--line);border-radius:22px;padding:0;max-width:640px;width:calc(100% - 32px);box-shadow:var(--shadow-lg);color:var(--ink)}
+dialog.legal::backdrop{background:rgba(7,9,13,.45)}
+.legal-inner{padding:26px 24px}
+.legal h2{font-size:2rem;margin-bottom:8px}
+.draft-note{background:#FFF7E6;border:1px solid #F1D9A6;color:#5A4413;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:12px 0 14px}
+.legal p+p,.legal h3{margin-top:12px}
+.legal h3{font-size:1rem;margin-top:16px}
+.legal p{color:var(--muted)}
+.legal-close{margin-top:20px}
+
+/* ---------- mobile sticky bar ---------- */
+.mobile-bar{display:none}
+
+/* ---------- responsive ---------- */
+@media (min-width:560px){
+  .guide-grid>.guide-card{flex-basis:calc((100% - 14px) / 2)}
+  .client-grid{grid-template-columns:repeat(3,1fr)}
+  .phone-wrap{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inside{grid-template-columns:1fr 1fr}
+}
+@media (min-width:760px){
+  .glass-flow-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .hero-anchor{margin-top:56px}
+  .glass-flow{padding:32px 36px 36px}
+  body{font-size:1.09375rem}
+  section{padding:104px 0}
+  .hero{padding:80px 0 96px}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
-  .proof-grid{grid-template-columns:1fr 1fr}
-  .proof-card.span{grid-column:1 / -1}
+  .proof-grid{grid-template-columns:repeat(3,1fr)}
+  .guide-feature{grid-template-columns:280px minmax(0,1fr);padding:32px}
+  .guide-feature>*{min-width:0}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
 }
-@media(min-width:980px){
-  .hero{min-height:calc(100svh - 74px);display:flex;align-items:center;padding:48px 0 72px}
-  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);align-items:end;gap:48px}
-  .guide-grid{grid-template-columns:.78fr 1.22fr;align-items:start}
-}
-@media(min-width:1440px){
-  .wrap{width:min(1360px,calc(100% - 80px))}
-  .hero h1{font-size:6rem}
-  section{padding:120px 0}
-  .service-ads{padding:48px 40px}
-  .service-ads h3{font-size:3rem}
-}
-@media(min-width:1080px){
+@media (min-width:960px){
   .nav-toggle{display:none}
-  a.header-cta{display:inline-flex}
-  #site-nav,#site-nav.is-open{display:flex;flex-direction:row;position:static;background:transparent;border:0;padding:0;gap:2px}
-  #site-nav a,#site-nav.is-open a{border-bottom:0;border-radius:999px;padding:8px 10px;min-height:44px}
+  #site-nav,.js #site-nav{display:flex;gap:2px;position:static;flex-direction:row;background:none;border:0;padding:0;box-shadow:none}
+  .header-cta{display:inline-flex}
+  section{padding:120px 0}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:56px}
+  .split{grid-template-columns:1.05fr .95fr;gap:64px}
+  .founder-grid{grid-template-columns:.85fr 1.15fr;gap:64px}
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+  .guide-grid>.guide-card{flex-basis:calc((100% - 42px) / 4)}
+  .client-grid{grid-template-columns:repeat(4,1fr)}
+  .hero-visual .flow-card{position:relative;max-width:460px;width:100%;margin:0 auto}
+  .hero-visual{padding-bottom:8px}
 }
-@media(prefers-reduced-motion:reduce){
+@media (max-width:759px){
+  .hero-glow .b1{left:30%;width:220px;height:220px}
+  .hero-glow .b3{width:240px;height:240px}
+  .glass-flow{padding:20px 16px 18px;border-radius:24px}
+  .hero-actions .btn,.hero-actions .btn-ghost{width:100%}
+  .guide-form .btn-outline{width:100%;padding-left:16px;padding-right:16px}
+  .hero-grid>*,.hero-visual>*{min-width:0}
+  .glass-flow-top{gap:10px}
+  .glass-flow-label{font-size:.84rem}
+  .glass-flow-label{white-space:normal;font-size:.8rem}
+  .example-tag{font-size:.62rem;letter-spacing:.03em;padding:3px 6px}
+  .mobile-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .mobile-bar .btn{display:flex;width:100%;min-height:50px}
+  body{padding-bottom:84px}
+  .logo{font-size:.98rem}
+  .logo span.sub{display:none}
+  .portrait-card{max-width:380px}
+  .hero-visual .flow-card{max-width:380px;margin:0 auto;position:relative;width:100%}
+}
+/* ---------- Instagram DM workflow card, moved to Free guides ---------- */
+.hero-visual{justify-items:center}
+.dm-showcase{max-width:920px;margin:12px auto 40px;padding:24px 28px 26px;border-radius:28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);border:1px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(16,21,28,.06),0 2px 4px rgba(16,21,28,.04),0 30px 60px -30px rgba(16,21,28,.30)}
+.dm-showcase-caption{text-align:center;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-ink);font-weight:700;margin-bottom:16px}
+.dm-showcase .flow-card{max-width:none;margin:0;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:18px 20px 16px}
+.dm-showcase .flow-steps{justify-content:center}
+@media (min-width:760px){
+  .dm-showcase .chat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:18px}
+  .dm-showcase .bubble{max-width:100%;display:flex;flex-direction:column;justify-content:center}
+  .guide-feature{margin-bottom:36px}
+}
+@media (max-width:759px){
+  .dm-showcase{margin:8px auto 32px;padding:18px 14px 16px;border-radius:24px}
+  .dm-showcase-caption{font-size:.76rem;letter-spacing:.08em}
+  .dm-showcase .flow-card{padding:16px 14px 14px}
+  .industry-title{text-align:center}
+}
+/* ---------- mobile alignment polish (mobile-align) ---------- */
+@media (max-width:759px){
+  /* header: equal top/bottom room, symmetric sides, vertically centered */
+  .bar{min-height:64px;padding-block:10px}
+  /* hero: centered, balanced composition */
+  .hero{padding-top:40px}
+  .hero-copy{text-align:center}
+  .hero .eyebrow{justify-content:center}
+  .hero h1,.hero .lede{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .trust-line{display:block;text-align:center;text-wrap:balance}
+  .trust-line svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+  .pills-label{letter-spacing:.06em}
+  .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin-left:auto;margin-right:auto}
+  .pills li{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 10px}
+  .pills li{white-space:nowrap}
+  /* portrait + DM card: centered, even rhythm */
+  .hero-grid{gap:40px}
+  .hero-visual{gap:16px;justify-items:center}
+  /* DM step pills: centered rows, no lonely left-aligned pill */
+  .flow-steps{justify-content:center}
+  /* flow showcase header: dots + label centered as one group */
+  .glass-flow-top{justify-content:center;text-align:center}
+  .glass-flow-label{text-align:center}
+  /* proof pills: always a centered stack on phones */
+  .proof-strip{flex-direction:column;align-items:center}
+  /* sticky bar: hidden while the hero CTA is on screen */
+  .mobile-bar{transition:transform .25s ease,opacity .25s ease,visibility .25s}
+  .mobile-bar.is-away{transform:translateY(110%);opacity:0;visibility:hidden;pointer-events:none}
+  /* clients: 11 tiles in 2 columns -> center the last tile */
+  .client-grid li:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc((100% - 12px) / 2)}
+}
+@media (max-width:379px){
+  .trust-line{font-size:.92rem}
+  .pills-label{font-size:.76rem;letter-spacing:.05em;white-space:nowrap}
+  .pills li{font-size:.86rem;padding-left:6px;padding-right:6px}
+  .hero .eyebrow{font-size:.76rem;letter-spacing:.08em;gap:7px}
+  .glass-flow-top{flex-direction:column;gap:8px}
+  .glass-flow-label{white-space:nowrap;font-size:.8rem}
+  .guide-form .btn-outline{font-size:.875rem;padding-left:6px;padding-right:6px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-glow .blob{animation:none!important}
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .reveal{opacity:1 !important;transform:none !important}
-  .marquee{overflow:visible;-webkit-mask-image:none;mask-image:none;padding:0}
-  .marquee-track{flex-wrap:wrap;width:auto;transform:none}
-  .client-names{flex-wrap:wrap;width:100%}
-  .client-names li{white-space:normal}
-  .marquee-track [aria-hidden="true"]{display:none}
-  .pause{display:none}
-  .btn:hover,.btn:active{transform:none}
-  .cover-frame img{transform:none}
-}
-@media(forced-colors:active){
-  .btn,.btn-ghost,.service,.proof-card,.is-placeholder{border:1px solid ButtonText}
-  .hero h1 em{color:inherit}
-}
-@media(max-width:719px){
-  .form-actions .btn,.hero-card .btn,.guide-form .btn,.final-form .btn,.sticky-cta .btn{width:100%}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href="#main">Simple Solutions <span>Marketing</span></a>
+    <a class="logo" href="#main" aria-label="Simple Solutions Marketing, back to top">
+      <span class="logo-mark" aria-hidden="true"><i></i></span>
+      <span>Simple Solutions <span class="sub">Marketing</span></span>
+    </a>
     <nav id="site-nav" aria-label="On this page">
-      <a href="#guide">Guide</a>
+      <a href="#problem">Problem</a>
       <a href="#services">Services</a>
-      <a href="#story">Story</a>
+      <a href="#guides">Free guides</a>
       <a href="#proof">Proof</a>
-      <a href="#how">Process</a>
+      <a href="#founder">Founder</a>
     </nav>
-    <a class="btn btn-small header-cta" data-book-call href="#book">Book a call</a>
+    <a class="btn btn-sm header-cta" data-book-call href="mailto:cnavarro.business@gmail.com?subject=Book%20a%20call">Book a free 20-min call</a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
+
+  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Simple Solutions · Since 2020</p>
-          <h1 id="hero-title">Ads that bring <em>high-paying clients.</em></h1>
-          <p class="lede">Meta ads for med spas and aesthetics, dental, legal, and home improvement. Then AI for lead follow-up, booking, and CRM.</p>
-          <p class="offer-line">Book a free call and we'll look at your ads together. Not ready? Get the free guide: 7 Ways Local Businesses Lose Leads.</p>
+    <div class="hero-glow" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Meta ads + follow-up systems</p>
+        <h1 id="hero-title">Ads that bring <em>high-ticket clients.</em></h1>
+        <p class="lede">Meta ads for med spas, dental, legal, and home improvement businesses. Then instant replies, missed-call text-back, and a pipeline, so no lead goes cold.</p>
+        <div class="hero-actions">
+          <a class="btn" data-book-call href="mailto:cnavarro.business@gmail.com?subject=Book%20a%20call">Book a free 20-min call
+          </a>
+          <a class="btn-ghost" href="#guides">Get a free guide</a>
         </div>
-        <div class="hero-card">
-          <h2>Book a call</h2>
-          <p class="form-note">Tell us about your business. We'll show you where your ads can bring better clients.</p>
-          <div class="cta-actions">
-            <a class="btn" data-book-call href="#book">Book a call</a>
-            <a class="btn btn-ghost" href="#guide">Get the free guide</a>
-          </div>
-        </div>
-      </div>
-      <div class="industries">
-        <p class="industries-label" id="industries-label">Ads for industries like these</p>
+        <p class="trust-line">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          We'll review your ads together. No pitch deck.
+      </p>
+        <p class="pills-label" id="industries-label">For high-ticket local businesses like</p>
         <ul class="pills" aria-labelledby="industries-label">
-          <li>Med spas and aesthetics</li>
+          <li>Med spas</li>
           <li>Dental</li>
           <li>Legal</li>
-          <li>Home improvement and remodeling</li>
+          <li>Home improvement</li>
         </ul>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="portrait-card">
+          <!-- Portrait: Cesar, light v2 (assets/cesar-portrait.png). Alternative if Cesar prefers dark: assets/cesar-portrait-dark-v2-alt.png -->
+          <img src="assets/cesar-portrait.png" width="1024" height="1024" alt="Cesar, founder of Simple Solutions Marketing, wearing a Simple Solutions shirt." fetchpriority="high" decoding="async">
+          <figcaption class="portrait-tag">Cesar · Founder</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Workflow showcase: describes the service flow. Not client data or results. -->
+    <div class="wrap hero-anchor">
+      <div class="glass-flow">
+        <div class="glass-flow-top">
+          <span class="glass-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p class="glass-flow-label">Ad <b aria-hidden="true">→</b> Lead <b aria-hidden="true">→</b> Instant reply <b aria-hidden="true">→</b> Booked</p>
+        </div>
+        <div class="glass-flow-grid">
+          <div class="glass-inner"><p class="glass-k">Ads</p><p>Meta campaigns for med spas, dental, legal, and home improvement</p></div>
+          <div class="glass-inner"><p class="glass-k">Follow-up</p><p>Instant replies, missed-call text-back, and booking flows</p></div>
+          <div class="glass-inner"><p class="glass-k">CRM</p><p>Every lead in one pipeline, nothing falls through</p></div>
+        </div>
+      </div>
+      <p class="proof-strip" aria-label="Years running, managed Meta ad spend, and ads plus follow-up systems">
+        <span>Since 2020</span><span>~$60k/yr managed Meta spend</span><span>Ads + follow-up systems</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="section-white" aria-labelledby="problem-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2 id="problem-title">The click is not the client.</h2>
+        <p class="sub">You can pay for a Meta ad and still not book the person who clicked. High-ticket work often dies in the gap after they raise their hand.</p>
+        <ul class="problem-list">
+          <li class="bad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>A call comes in while you are with someone, and nobody gets back to them.</span></li>
+          <li class="bad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>A form or message sits until the next day.</span></li>
+          <li class="bad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>The ad is about one service. The page is about everything.</span></li>
+          <li class="bad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>They get one reply. Nobody follows up.</span></li>
+          <li class="bad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>Leads are split across inboxes, texts, and notes, so nothing gets reviewed.</span></li>
+        </ul>
+        <p class="inline-link"><a class="text-link" href="#services">See how we close the gap
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+
+      <!-- Example flow illustration only. Not client data. -->
+      <div class="phone-wrap" role="img" aria-label="Example flow: without follow-up, a missed call and a late DM reply lose the lead. With the system, the missed call gets a text back, the DM gets an instant reply, and the lead moves through the pipeline.">
+        <div class="phone leak" aria-hidden="true">
+          <div class="phone-top"><span class="phone-name">Without follow-up</span><span class="phone-label bad">Leads lost</span></div>
+          <div class="status-row bad"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="m17 3 4 4m0-4-4 4"/></svg></span><span><b>Missed call</b><span>No callback. They call the next business.</span></span></div>
+          <div class="status-row bad"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg></span><span><b>DM answered next day</b><span>They already booked somewhere else.</span></span></div>
+          <div class="status-row bad"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>No follow-up</b><span>One reply, then silence.</span></span></div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-top"><span class="phone-name">With Simple Solutions</span><span class="phone-label good">Leads kept</span></div>
+          <div class="status-row good"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Missed-call text-back</b><span>They get a text right away.</span></span></div>
+          <div class="status-row good"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Instant reply</b><span>Every form and DM gets an answer.</span></span></div>
+          <div class="status-row good"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Pipeline follow-up</b><span>Every lead has a next step.</span></span></div>
+          <ul class="pipeline"><li class="on">New lead</li><li class="on">Replied</li><li>Booked</li></ul>
+        </div>
+        <p class="mock-note" style="grid-column:1/-1" aria-hidden="true">Example flow, for illustration.</p>
       </div>
     </div>
   </section>
 
-  <section id="problem" aria-labelledby="problem-title">
-    <div class="wrap reveal">
-      <p class="kicker">01 — The problem</p>
-      <h2 id="problem-title">The click is not the client.</h2>
-      <p class="sub">You can pay for a Meta ad and still not book the person who clicked. High-paying work often dies in the gap after they raise their hand.</p>
-      <ul class="problem-list">
-        <li>A call comes in while you are with someone, and nobody gets back to them.</li>
-        <li>A form or message sits until the next day.</li>
-        <li>The ad is about one service. The page is about everything.</li>
-        <li>They get one reply. Nobody follows up.</li>
-        <li>Leads are split across inboxes, texts, and notes, so nothing gets reviewed.</li>
-      </ul>
-    </div>
-  </section>
-  <div class="cta-band"><div class="wrap cta-band-inner reveal">
-    <p>Book a free call and we'll look at where leads slip away. Or start with the free guide.</p>
-    <div class="cta-actions">
-      <a class="btn" data-book-call href="#book">Book a call</a>
-      <a class="btn btn-ghost" href="#guide">Get the free guide</a>
-    </div>
-  </div></div>
-
+  <!-- SERVICES -->
   <section id="services" aria-labelledby="services-title">
-    <div class="wrap reveal">
-      <p class="kicker">02 — The work</p>
-      <h2 id="services-title">Ads, then automation.</h2>
-      <p class="sub">We run Meta ads for high-ticket local businesses. Then we automate lead follow-up, booking, and the CRM, so new leads have a place to go.</p>
-      <div class="service-grid">
-        <article class="service service-ads">
-          <p class="svc-index">01 · Ads</p>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2 id="services-title">Ads, then the follow-up behind them.</h2>
+        <p class="sub">We run Meta ads for high-ticket local businesses. Then we set up the follow-up, booking, and CRM behind them, so new leads have a place to go.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="card svc">
+          <span class="svc-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>
           <h3>Meta ads</h3>
-          <p>We plan, launch, and manage Meta ads (Facebook and Instagram). The aim is local people who pay for high-ticket work: med spas and aesthetics, dental, legal, and home improvement or remodeling.</p>
+          <p>We plan, launch, and manage Meta ads on Facebook and Instagram, built to reach local people who pay for high-ticket work.</p>
           <ul>
-            <li>Meta ads on Facebook and Instagram</li>
             <li>Campaign setup and ongoing management</li>
             <li>Built for high-ticket local offers</li>
           </ul>
         </article>
-        <article class="service service-ai">
-          <p class="svc-index">02 · Automation</p>
-          <h3>AI automation</h3>
-          <p>We automate the business around the lead: follow-up, booking, and CRM workflows. A person still decides what happens next. You stay in control of what gets sent.</p>
-          <ul>
-            <li>Lead follow-up</li>
-            <li>Booking</li>
-            <li>CRM workflows</li>
-          </ul>
+        <article class="card svc">
+          <span class="svc-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Instant replies</h3>
+          <p>New leads from forms and DMs get a reply right away, instead of waiting until the next day.</p>
+          <ul><li>Lead follow-up</li></ul>
+        </article>
+        <article class="card svc">
+          <span class="svc-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <h3>Missed-call text-back</h3>
+          <p>When a call comes in while you're busy, the caller gets a text back, so the conversation keeps going.</p>
+          <ul><li>Fewer missed calls left hanging</li></ul>
+        </article>
+        <article class="card svc">
+          <span class="svc-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>
+          <h3>Pipeline &amp; CRM</h3>
+          <p>Leads move through one pipeline with booking and CRM workflows, so nothing gets lost across inboxes and notes. A person still decides what happens next, and you stay in control of what gets sent.</p>
+          <ul><li>Booking</li><li>CRM workflows</li></ul>
         </article>
       </div>
       <p class="support-note"><strong>Need a page that matches the ad?</strong> We can build that page as part of the work.</p>
     </div>
   </section>
-  <div class="cta-band"><div class="wrap cta-band-inner reveal">
-    <p>Book a free call. We'll look at your ads and the follow-up behind them.</p>
-    <div class="cta-actions">
-      <a class="btn" data-book-call href="#book">Book a call</a>
-      <a class="btn btn-ghost" href="#guide">Get the free guide</a>
-    </div>
-  </div></div>
 
-  <section id="story" class="story" aria-labelledby="story-title">
-    <div class="wrap narrow reveal">
-      <p class="kicker">03 — The founder</p>
-      <h2 id="story-title">Cesar has run Simple Solutions since 2020.</h2>
-      <p class="sub">Cesar is the person behind Simple Solutions Marketing. He personally managed a med-aesthetics client's Meta ad budget of about $60,000 a year.</p>
-      <p class="bridge">The ads can open the door. The leaks after the click are where a high-paying client gets lost. That is why the guide exists.</p>
-      <!-- RESTORE: founder story
-      <div class="is-placeholder">
-        <p class="ph">[PLACEHOLDER: Cesar's story — to confirm]</p>
-      </div>
-      -->
-    </div>
-  </section>
-  <div class="cta-band"><div class="wrap cta-band-inner reveal">
-    <p>Want to talk it through? Book a free call.</p>
-    <div class="cta-actions">
-      <a class="btn" data-book-call href="#book">Book a call</a>
-      <a class="btn btn-ghost" href="#guide">Get the free guide</a>
-    </div>
-  </div></div>
-
-  <section id="proof" aria-labelledby="proof-title">
-    <div class="wrap reveal">
-      <p class="kicker">04 — Proof</p>
-      <h2 id="proof-title">From the work</h2>
-      <p class="sub">A little of what we can tell you about the work so far.</p>
-      <div class="proof-grid">
-        <article class="proof-card">
-          <h3>Running since</h3>
-          <p class="fact-figure">2020</p>
-          <p>Simple Solutions Marketing has been running since 2020.</p>
-        </article>
-        <article class="proof-card">
-          <h3>Meta ad budget</h3>
-          <p class="fact-figure">About $60,000 a year</p>
-          <p>Cesar personally managed a med-aesthetics client's Meta ad budget of about $60,000 a year.</p>
-        </article>
-        <!-- RESTORE: client result
-        <article class="proof-card is-placeholder">
-          <h3>Client result</h3>
-          <p class="ph">[PLACEHOLDER: client result — Cesar to confirm]</p>
-        </article>
-        -->
-        <!-- RESTORE: client testimonial
-        <article class="proof-card is-placeholder">
-          <h3>Client testimonial</h3>
-          <p class="ph">[PLACEHOLDER: client testimonial — Cesar to confirm]</p>
-        </article>
-        -->
-        <!-- RESTORE: client count
-        <article class="proof-card is-placeholder span">
-          <h3>Client count</h3>
-          <p class="ph">[PLACEHOLDER: confirm client count]</p>
-        </article>
-        -->
-      </div>
-    </div>
-  </section>
-
-  <section id="clients" aria-labelledby="clients-title">
-    <div class="wrap reveal">
-      <div class="section-head">
-        <div>
-          <p class="kicker">From the work</p>
-          <h2 id="clients-title">Clients</h2>
-        </div>
-        <button type="button" class="pause" id="marquee-pause" aria-pressed="false">Pause client names</button>
-      </div>
-      <p class="clients-intro">Businesses Simple Solutions has worked with.</p>
-    </div>
-    <div class="marquee" id="client-marquee">
-      <div class="marquee-track">
-        <ul class="client-names">
-          <li>Botox Barb</li>
-          <li>Milestone</li>
-          <li>Sotheby's agents</li>
-          <li>Hack Attack band</li>
-          <li>Island of Black and White</li>
-          <li>Honey Trap</li>
-          <li>Almighty Restaurant</li>
-          <li>Native and Nomad restaurant</li>
-          <li>Encanto restaurant</li>
-          <li>Jade Latin Group</li>
-          <li>TARTA (Texas)</li>
-        </ul>
-        <ul class="client-names" aria-hidden="true">
-          <li>Botox Barb</li>
-          <li>Milestone</li>
-          <li>Sotheby's agents</li>
-          <li>Hack Attack band</li>
-          <li>Island of Black and White</li>
-          <li>Honey Trap</li>
-          <li>Almighty Restaurant</li>
-          <li>Native and Nomad restaurant</li>
-          <li>Encanto restaurant</li>
-          <li>Jade Latin Group</li>
-          <li>TARTA (Texas)</li>
-        </ul>
-      </div>
-    </div>
+  <!-- PROCESS -->
+  <section id="how" class="section-white" aria-labelledby="how-title">
     <div class="wrap">
-      <div class="prior reveal">
-        <h3>A company Cesar worked with</h3>
-        <p>SactownVideo <span>(prior company collaboration; not a Simple Solutions client account)</span></p>
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2 id="how-title">How it works</h2>
       </div>
-    </div>
-  </section>
-  <div class="cta-band"><div class="wrap cta-band-inner reveal">
-    <p>These are businesses we've worked with. Book a free call and tell us about yours.</p>
-    <div class="cta-actions">
-      <a class="btn" data-book-call href="#book">Book a call</a>
-      <a class="btn btn-ghost" href="#guide">Get the free guide</a>
-    </div>
-  </div></div>
-
-  <section id="how" aria-labelledby="how-title">
-    <div class="wrap reveal">
-      <p class="kicker">05 — Process</p>
-      <h2 id="how-title">How it works</h2>
       <ol class="steps">
-        <li>
+        <li class="card">
           <h3>Book a call</h3>
-          <p><a data-book-call href="#book">Book a call</a> and tell us about your business and the clients you want to reach.</p>
+          <p><a data-book-call href="mailto:cnavarro.business@gmail.com?subject=Book%20a%20call">Book a free 20-min call</a> and tell us about your business and the clients you want to reach.</p>
         </li>
-        <li>
+        <li class="card">
           <h3>We map the ads</h3>
           <p>We look at your Meta ads, and at what happens after someone clicks.</p>
         </li>
-        <li>
+        <li class="card">
           <h3>We launch the work</h3>
-          <p>We run the Meta ads, and we set up lead follow-up, booking, and CRM workflows.</p>
+          <p>We run the Meta ads, and we set up instant replies, missed-call text-back, booking, and CRM workflows.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section id="guide" aria-labelledby="guide-title">
-    <div class="wrap reveal">
-      <p class="kicker">06 — The free guide</p>
-      <h2 id="guide-title">7 Ways Local Businesses Lose Leads</h2>
-      <p class="sub">And how to fix them this week. A free guide from Simple Solutions Marketing. Leave your name and email, and we'll send it to you.</p>
-      <div class="guide-grid">
-        <figure class="cover">
-          <div class="cover-frame">
-            <picture>
-              <source srcset="assets/guide/7-ways-v5-cover.webp" type="image/webp">
-              <img src="assets/guide/7-ways-v5-cover.jpg" width="1080" height="1350" alt="Cover of the free guide, 7 Ways Local Businesses Lose Leads, from Simple Solutions Marketing." loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <!-- RESTORE: guide cover logo
-          <figcaption class="is-placeholder">
-            <p class="ph">[PLACEHOLDER: guide cover logo — Cesar to replace]</p>
-          </figcaption>
-          -->
+  <!-- GUIDES -->
+  <section id="guides" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Free guides</p>
+        <h2 id="guides-title">Free guides to help you <em>stop losing leads.</em></h2>
+        <p class="sub">Start with the general guide, or open the playbook written for your industry.</p>
+      </div>
+
+      <div class="card guide-feature">
+        <figure class="cover-frame">
+          <picture>
+            <source srcset="assets/guide/7-ways-v5-cover.webp" type="image/webp">
+            <img src="assets/guide/7-ways-v5-cover.jpg" width="1080" height="1350" alt="Cover of the free guide, 7 Ways Local Businesses Lose Leads, from Simple Solutions Marketing." loading="lazy" decoding="async">
+          </picture>
         </figure>
         <div>
-          <h3>What's inside</h3>
-          <ol class="stack">
-            <li><span class="num" aria-hidden="true">01</span><div><p class="stack-title">Missed calls</p><p>When a call comes in and nobody answers.</p></div></li>
-            <li><span class="num" aria-hidden="true">02</span><div><p class="stack-title">Slow replies</p><p>When a form or message waits until tomorrow.</p></div></li>
-            <li><span class="num" aria-hidden="true">03</span><div><p class="stack-title">Weak Google Business Profile or reviews</p><p>When hours, photos, or reviews are thin or out of date.</p></div></li>
-            <li><span class="num" aria-hidden="true">04</span><div><p class="stack-title">A website that's hard to use on a phone</p><p>When the next step is hard to find on a small screen.</p></div></li>
-            <li><span class="num" aria-hidden="true">05</span><div><p class="stack-title">Ads that send people to your homepage</p><p>When a click about one service lands on a general page.</p></div></li>
-            <li><span class="num" aria-hidden="true">06</span><div><p class="stack-title">No follow-up</p><p>When one reply is the end of the conversation.</p></div></li>
-            <li><span class="num" aria-hidden="true">07</span><div><p class="stack-title">No lead tracking</p><p>When leads live in too many places to review.</p></div></li>
+          <h3>7 Ways Local Businesses Lose Leads</h3>
+          <p class="sub" style="margin-top:8px">And how to fix them this week. Leave your name and email, and we'll send it to you.</p>
+          <ol class="inside">
+            <li><span class="num">01</span><span><b>Missed calls</b></span></li>
+            <li><span class="num">02</span><span><b>Slow replies</b></span></li>
+            <li><span class="num">03</span><span><b>Weak Google Business Profile or reviews</b></span></li>
+            <li><span class="num">04</span><span><b>A website that's hard to use on a phone</b></span></li>
+            <li><span class="num">05</span><span><b>Ads that send people to your homepage</b></span></li>
+            <li><span class="num">06</span><span><b>No follow-up</b></span></li>
+            <li><span class="num">07</span><span><b>No lead tracking</b></span></li>
           </ol>
-          <div class="cta-actions" style="margin-bottom:14px">
-            <a class="btn" data-book-call href="#book">Book a call</a>
-          </div>
-          <form class="optin guide-form" id="get-the-guide" data-guide-form method="post" enctype="text/plain" action="mailto:cnavarro.business@gmail.com?subject=Free%20guide%3A%207%20Ways%20Local%20Businesses%20Lose%20Leads">
+          <!-- FORM BACKEND PENDING: until Cesar provides a form backend, this form opens an email (mailto) to cnavarro.business@gmail.com, same as the live site. -->
+          <form class="guide-form" id="get-the-guide" data-guide-form method="post" enctype="text/plain" action="mailto:cnavarro.business@gmail.com?subject=Free%20guide%3A%207%20Ways%20Local%20Businesses%20Lose%20Leads">
             <div class="hp" aria-hidden="true"><label>Company<input type="text" tabindex="-1" autocomplete="off"></label></div>
             <div class="fields">
               <label for="name-guide">Name<input id="name-guide" name="name" type="text" autocomplete="name" required maxlength="80"></label>
               <label for="email-guide">Email<input id="email-guide" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"></label>
             </div>
-            <div class="form-actions">
-              <button class="btn btn-ghost" type="submit">Message us to get the free guide</button>
+            <div>
+              <button class="btn-outline" type="submit">Message us to get the free guide</button>
             </div>
             <p class="form-note">This opens an email to <a href="mailto:cnavarro.business@gmail.com?subject=Free%20guide%3A%207%20Ways%20Local%20Businesses%20Lose%20Leads">cnavarro.business@gmail.com</a>. We'll reply with the guide.</p>
             <p class="form-status" role="status"></p>
           </form>
         </div>
       </div>
+
+      <div class="dm-showcase">
+        <p class="dm-showcase-caption">How instant DM delivery works</p>
+        <!-- Example workflow illustration only. Not client data or results. -->
+        <div class="flow-card" role="img" aria-label="Example workflow: a prospect sends a DM keyword, gets an instant reply, and the lead moves into the pipeline for follow-up.">
+          <div class="flow-head" aria-hidden="true">
+            <span class="flow-title"><span class="avatar"><i></i></span>Instagram DM</span>
+            <span class="example-tag">Example workflow</span>
+          </div>
+          <div class="chat" aria-hidden="true">
+            <div class="bubble in"><small>New message</small>Hi! <strong>GLOW</strong></div>
+            <div class="bubble out"><small>Instant reply</small>Thanks for reaching out! Here's the free guide. Want to book a quick call?</div>
+          </div>
+          <ul class="flow-steps" aria-hidden="true">
+            <li>DM keyword</li>
+            <li>Instant reply</li>
+            <li>Pipeline follow-up</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="industry-title">Free guides by industry</p>
+      <div class="guide-grid">
+        <a class="card guide-card" href="guides/med-spa.pdf">
+          <span class="guide-ind">Med spas</span>
+          <h4>The Booked-Out Med Spa Playbook</h4>
+          <p>Turn short ad videos and photos into booked consultations.</p>
+          <span class="guide-foot"><span class="kw">DM <b>GLOW</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+        <a class="card guide-card" href="guides/dental.pdf">
+          <span class="guide-ind">Dental</span>
+          <h4>The Booked-Out Smile Playbook</h4>
+          <p>How implant and orthodontics practices turn ads into booked consultations.</p>
+          <span class="guide-foot"><span class="kw">DM <b>SMILE</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+        <a class="card guide-card" href="guides/personal-injury-law.pdf">
+          <span class="guide-ind">Personal injury law</span>
+          <h4>The Signed-Case Playbook</h4>
+          <p>Turn video and photo ads into qualified consultations.</p>
+          <span class="guide-foot"><span class="kw">DM <b>CASE</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+        <a class="card guide-card" href="guides/hvac.pdf">
+          <span class="guide-ind">HVAC</span>
+          <h4>7 Ad Videos That Fill Your HVAC Schedule</h4>
+          <p>Word-for-word scripts, a shot list, and a 14-day launch plan.</p>
+          <span class="guide-foot"><span class="kw">DM <b>HVAC</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+        <a class="card guide-card" href="guides/roofing.pdf">
+          <span class="guide-ind">Roofing</span>
+          <h4>The Roofing Jobs Playbook</h4>
+          <p>Turn one shoot day into a month of ads that book inspections.</p>
+          <span class="guide-foot"><span class="kw">DM <b>ROOF</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+        <a class="card guide-card" href="guides/plumbing.pdf">
+          <span class="guide-ind">Plumbing &amp; water damage</span>
+          <h4>The Emergency Call Playbook</h4>
+          <p>Turn urgent plumbing and water-damage jobs into booked work.</p>
+          <span class="guide-foot"><span class="kw">DM <b>FLOW</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+        <a class="card guide-card" href="guides/construction.pdf">
+          <span class="guide-ind">Contractors &amp; construction</span>
+          <h4>The Construction Client Playbook</h4>
+          <p>Turn jobsite photos and short videos into booked estimates.</p>
+          <span class="guide-foot"><span class="kw">DM <b>BUILD</b></span><span class="pdf-link">Open PDF →</span></span>
+        </a>
+      </div>
+      <p class="footnote">Each industry guide ends with its own Instagram DM keyword for @simplesolutions.marketing.</p>
     </div>
   </section>
 
-  <section class="final" id="book" aria-labelledby="close-title">
-    <div class="wrap reveal">
-      <p class="kicker">Let's talk</p>
-      <h2 id="close-title">Book a call.</h2>
-      <p class="sub">Tell us about your business. We'll look at your Meta ads, and at the follow-up, booking, and CRM behind them. You can also get the free guide. Simple Solutions has been running since 2020.</p>
-      <div class="cta-actions">
-        <a class="btn" data-book-call href="#book">Book a call</a>
-        <a class="btn btn-ghost" href="#guide">Get the free guide</a>
+  <!-- PROOF & CLIENTS -->
+  <section id="proof" class="section-white" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Proof</p>
+        <h2 id="proof-title">What we can tell you about the work.</h2>
+        <p class="sub">Verified facts from Simple Solutions Marketing's work so far.</p>
       </div>
+      <div class="proof-grid">
+        <article class="card proof-card">
+          <p class="fact-label">Experience</p>
+          <p class="fact-figure">Running since 2020</p>
+          <p>Simple Solutions Marketing is led by its founder, Cesar.</p>
+        </article>
+        <article class="card proof-card">
+          <p class="fact-label">Meta ad budget</p>
+          <p class="fact-figure">Med aesthetics</p>
+          <p>Cesar personally managed a med-aesthetics client's Meta ad budget.</p>
+        </article>
+        <article class="card proof-card">
+          <p class="fact-label">What we set up</p>
+          <p class="fact-figure">Ads + follow-up</p>
+          <p>Meta ads, plus instant replies, missed-call text-back, booking, and CRM workflows.</p>
+        </article>
+      </div>
+
+      <div id="clients">
+        <h3 class="clients-title">Clients</h3>
+        <p class="clients-intro">Businesses Simple Solutions has worked with.</p>
+        <ul class="client-grid">
+          <li>Botox Barb</li>
+          <li>Milestone</li>
+          <li>Sotheby's agents</li>
+          <li>Hack Attack band</li>
+          <li>Island of Black and White</li>
+          <li>Honey Trap</li>
+          <li>Almighty Restaurant</li>
+          <li>Native and Nomad restaurant</li>
+          <li>Encanto restaurant</li>
+          <li>Jade Latin Group</li>
+          <li>TARTA (Texas)</li>
+        </ul>
+        <p class="footnote">Also: SactownVideo, a company Cesar worked with (prior company collaboration; not a Simple Solutions client account).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section id="founder" aria-labelledby="founder-title">
+    <div class="wrap founder-grid">
+      <figure class="founder-photo">
+        <img src="assets/cesar-portrait.png" width="1024" height="1024" alt="Cesar, founder of Simple Solutions Marketing." loading="lazy" decoding="async">
+      </figure>
+      <div class="founder-copy">
+        <p class="eyebrow">The founder</p>
+        <h2 id="founder-title">Meet Cesar, the person behind Simple Solutions.</h2>
+        <p class="body">Cesar is the person behind Simple Solutions Marketing. He runs the Meta ads and builds the follow-up behind them: instant replies, missed-call text-back, booking, and CRM workflows.</p>
+        <p class="body">The ads can open the door. The leaks after the click are where a high-ticket client gets lost. That is why the guide exists.</p>
+        <div class="founder-meta">
+          <span class="logo-mark" aria-hidden="true"><i></i></span>
+          <span><span class="who">Cesar</span><br><span class="role">Founder, Simple Solutions Marketing</span></span>
+        </div>
+        <p class="inline-link"><a class="text-link" href="#guides">Read the free guide
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="book" aria-labelledby="close-title">
+    <div class="wrap">
+      <p class="eyebrow">Let's talk</p>
+      <h2 id="close-title">See where your leads <em>slip away.</em></h2>
+      <p class="sub">Tell us about your business. We'll look at your Meta ads, and at the follow-up, booking, and CRM behind them.</p>
+      <a class="btn" data-book-call href="mailto:cnavarro.business@gmail.com?subject=Book%20a%20call">Book a free 20-min call
+      </a>
+      <p class="fallback">Prefer email? Write to <a href="mailto:cnavarro.business@gmail.com">cnavarro.business@gmail.com</a></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap footer-grid">
-    <div>
-      <p>© 2026 Simple Solutions Marketing. Running since 2020.</p>
-      <p><a href="mailto:cnavarro.business@gmail.com">cnavarro.business@gmail.com</a></p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#main">
+          <span class="logo-mark" aria-hidden="true"><i></i></span>
+          <span>Simple Solutions <span class="sub">Marketing</span></span>
+        </a>
+        <p>Meta ads plus the follow-up system behind them, for high-ticket local businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:cnavarro.business@gmail.com">cnavarro.business@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/simplesolutions.marketing/" rel="noopener">Instagram @simplesolutions.marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#guides">Free guides</a></li>
+          <li><a href="#proof">Proof</a></li>
+          <li><a href="#founder">Founder</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><button type="button" class="linklike" data-legal="privacy">Privacy Policy</button></li>
+          <li><button type="button" class="linklike" data-legal="terms">Terms &amp; Conditions</button></li>
+        </ul>
+      </div>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="#guide">Guide</a>
-      <a href="#services">Services</a>
-      <a href="#story">Story</a>
-      <a href="#proof">Proof</a>
-      <a href="#clients">Clients</a>
-      <a href="#how">Process</a>
-      <a data-book-call href="#book">Book a call</a>
-    </nav>
+    <div class="footer-bottom">
+      <span>© 2026 Simple Solutions Marketing.</span>
+      <a data-book-call href="mailto:cnavarro.business@gmail.com?subject=Book%20a%20call">Book a free 20-min call</a>
+    </div>
   </div>
 </footer>
-<a class="sticky-cta" id="sticky-cta" data-book-call href="#book">
-  <span class="btn">Book a call</span>
-</a>
+
+<!-- LEGAL DRAFTS: placeholder text for A2P readiness. Needs Cesar's review (and ideally legal review) before publishing. Not attorney-reviewed. -->
+<dialog class="legal" id="privacy" aria-labelledby="privacy-title">
+  <div class="legal-inner">
+    <h2 id="privacy-title">Privacy Policy</h2>
+    <p class="draft-note">Draft for review. This text has not been reviewed by an attorney and needs Cesar's approval before it goes live.</p>
+    <p>Simple Solutions Marketing ("we") respects your privacy. This draft explains what we do with information you send us through this website.</p>
+    <h3>Information we collect</h3>
+    <p>If you email us or use the free guide form, we receive the name and email address you choose to share, and anything else you include in your message.</p>
+    <h3>How we use it</h3>
+    <p>We use it to reply to you, send the guide you asked for, and talk about working together. We do not sell your information.</p>
+    <h3>Text messages</h3>
+    <p>If you agree to receive text messages from us, we use your number only for that conversation. Message and data rates may apply. Reply STOP to opt out.</p>
+    <h3>Contact</h3>
+    <p>Questions? Email <a href="mailto:cnavarro.business@gmail.com">cnavarro.business@gmail.com</a>.</p>
+    <button type="button" class="btn-outline legal-close" data-close>Close</button>
+  </div>
+</dialog>
+<dialog class="legal" id="terms" aria-labelledby="terms-title">
+  <div class="legal-inner">
+    <h2 id="terms-title">Terms &amp; Conditions</h2>
+    <p class="draft-note">Draft for review. This text has not been reviewed by an attorney and needs Cesar's approval before it goes live.</p>
+    <p>By using this website, you agree to these terms.</p>
+    <h3>Website content</h3>
+    <p>The guides and information on this site are for general information. Results vary by business, and nothing here is a guarantee of results.</p>
+    <h3>Text messaging</h3>
+    <p>If you opt in to text messages, you can opt out at any time by replying STOP. Message frequency varies. Message and data rates may apply.</p>
+    <h3>Contact</h3>
+    <p>Questions? Email <a href="mailto:cnavarro.business@gmail.com">cnavarro.business@gmail.com</a>.</p>
+    <button type="button" class="btn-outline legal-close" data-close>Close</button>
+  </div>
+</dialog>
+
+<div class="mobile-bar">
+  <a class="btn" data-book-call href="mailto:cnavarro.business@gmail.com?subject=Book%20a%20call">Book a free 20-min call</a>
+</div>
+
 <script>
+document.documentElement.classList.add("js");
 (() => {
-  // BOOKING URL — change this one line to a Calendly or Cal.com link when one exists.
+  // BOOKING URL — PLACEHOLDER: opens an email until Cesar provides his booking link (Calendly, Cal.com, etc.).
+  // Change this one line to the real booking link when it exists.
   const BOOK_URL = "mailto:cnavarro.business@gmail.com?subject=Book%20a%20call";
   document.querySelectorAll("[data-book-call]").forEach((el) => {
     el.href = BOOK_URL;
@@ -592,83 +901,38 @@ footer{padding:28px 0 108px;border-top:1px solid rgba(255,255,255,.08);color:var
     }
   });
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reveal = document.querySelectorAll(".reveal");
-  if (reduce || !("IntersectionObserver" in window)) {
-    reveal.forEach((el) => el.classList.add("in"));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    reveal.forEach((el) => io.observe(el));
-    setTimeout(() => reveal.forEach((el) => el.classList.add("in")), 1600);
-  }
-
-  const bar = document.getElementById("progress");
-  const onScroll = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = ((h > 0 ? Math.min(1, scrollY / h) : 0) * 100) + "%";
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
   const toggle = document.getElementById("nav-toggle");
   const nav = document.getElementById("site-nav");
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "Close" : "Menu";
     nav.classList.toggle("is-open", open);
-    if (open) {
-      const first = nav.querySelector("a");
-      if (first) first.focus();
-    }
   };
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (event) => { if (event.target.closest("a")) setOpen(false); });
   addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
-      setOpen(false);
-      toggle.focus();
-    }
+    if (event.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
   });
   document.addEventListener("click", (event) => {
     if (!nav.classList.contains("is-open")) return;
     if (nav.contains(event.target) || toggle.contains(event.target)) return;
     setOpen(false);
   });
+  matchMedia("(min-width:760px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
 
-  const pause = document.getElementById("marquee-pause");
-  const marquee = document.getElementById("client-marquee");
-  if (!reduce && pause && marquee) {
-    pause.addEventListener("click", () => {
-      const paused = marquee.classList.toggle("is-paused");
-      pause.setAttribute("aria-pressed", String(paused));
-      pause.textContent = paused ? "Play client names" : "Pause client names";
+  // Legal dialogs (draft Privacy / Terms)
+  document.querySelectorAll("[data-legal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const d = document.getElementById(btn.dataset.legal);
+      if (d && typeof d.showModal === "function") d.showModal();
     });
-  }
+  });
+  document.querySelectorAll("dialog.legal").forEach((d) => {
+    d.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => d.close()));
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  });
 
-  const sticky = document.getElementById("sticky-cta");
-  const stickyWatch = [
-    document.querySelector(".hero-card"),
-    document.getElementById("get-the-guide"),
-    document.getElementById("book"),
-  ].filter(Boolean);
-  if (sticky && "IntersectionObserver" in window) {
-    const seen = new Set();
-    const stickyIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) seen.add(entry.target);
-        else seen.delete(entry.target);
-      });
-      sticky.classList.toggle("is-hidden", seen.size > 0);
-    }, { threshold: 0.4 });
-    stickyWatch.forEach((el) => stickyIO.observe(el));
-  }
-
+  // GUIDE FORM — PENDING: no form backend yet; falls back to email, same as the live site.
   const subject = "Free guide: 7 Ways Local Businesses Lose Leads";
   document.querySelectorAll("[data-guide-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
@@ -689,61 +953,27 @@ footer{padding:28px 0 108px;border-top:1px solid rgba(255,255,255,.08);color:var
       window.location.href = href;
     });
   });
-
-  if (reduce) return;
-  const canvas = document.getElementById("hero-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d", { alpha: true });
-  const hero = canvas.parentElement;
-  let running = false;
-  let raf = 0;
-  const resize = () => {
-    const rect = hero.getBoundingClientRect();
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  const frame = (time) => {
-    if (!running) return;
-    const w = hero.clientWidth;
-    const h = hero.clientHeight;
-    ctx.clearRect(0, 0, w, h);
-    const t = time / 1000;
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    for (let i = 0; i < 3; i++) {
-      const y = ((t * 22 + i * (h / 3)) % (h + 80)) - 40;
-      const grad = ctx.createLinearGradient(0, y, w, y);
-      grad.addColorStop(0, "rgba(62,224,166,0)");
-      grad.addColorStop(0.5, "rgba(62,224,166,0.055)");
-      grad.addColorStop(1, "rgba(62,224,166,0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, y, w, 26);
-    }
-    ctx.restore();
-    raf = requestAnimationFrame(frame);
-  };
-  const start = () => {
-    if (running) return;
-    running = true;
-    resize();
-    raf = requestAnimationFrame(frame);
-  };
-  const stop = () => {
-    running = false;
-    cancelAnimationFrame(raf);
-  };
-  const watch = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) start();
-    else stop();
-  });
-  watch.observe(hero);
-  addEventListener("resize", () => { if (running) resize(); }, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else if (hero.getBoundingClientRect().bottom > 0) start();
-  });
+  // Mobile sticky CTA: stay hidden while the hero "Book a free 20-min call" button is on screen,
+  // so the first phone screen shows that button only once. Appears after it scrolls away.
+  const mbar = document.querySelector(".mobile-bar");
+  const heroCta = document.querySelector(".hero-actions .btn");
+  if (mbar && heroCta) {
+    const mqMobile = matchMedia("(max-width:759px)");
+    const barLink = mbar.querySelector("a");
+    const setAway = (away) => {
+      mbar.classList.toggle("is-away", away);
+      if (away) { mbar.setAttribute("aria-hidden", "true"); if (barLink) barLink.setAttribute("tabindex", "-1"); }
+      else { mbar.removeAttribute("aria-hidden"); if (barLink) barLink.removeAttribute("tabindex"); }
+    };
+    const updateBar = () => {
+      if (!mqMobile.matches) { setAway(false); return; }
+      setAway(heroCta.getBoundingClientRect().bottom > 0);
+    };
+    updateBar();
+    addEventListener("scroll", updateBar, { passive: true });
+    addEventListener("resize", updateBar);
+    mqMobile.addEventListener("change", updateBar);
+  }
 })();
 </script>
 </body>
