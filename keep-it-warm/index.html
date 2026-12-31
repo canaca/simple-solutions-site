@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFAFA">
+<title>Keep It Warm | Simple Solutions</title>
+<style>
+  @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/instrument-sans-400.woff2") format("woff2")}
+  @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/instrument-sans-600.woff2") format("woff2")}
+  @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/instrument-serif-400.woff2") format("woff2")}
+  @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("/assets/fonts/instrument-serif-400-italic.woff2") format("woff2")}
+  body{margin:0;min-height:100vh;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#10151C;background:#FAFAFA}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 22px 120px}
+  .glass{background:rgba(255,255,255,.7);border:1px solid #fff;border-radius:24px;box-shadow:0 20px 50px rgba(16,21,28,.07);padding:24px;margin:16px 0}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(42px,8vw,76px);line-height:1;margin:24px 0 16px}
+  h1 em,h2 em{color:#0B7A55}
+  h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:0 0 8px}
+  p{line-height:1.55;color:rgba(16,21,28,.75);font-size:17px}
+  .pill{display:inline-flex;align-items:center;min-height:46px;background:#3EE0A6;color:#07090d;border:0;border-radius:999px;padding:0 22px;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+  .soft{background:#E6FAF2;color:#0B7A55}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .blob{position:fixed;width:420px;height:420px;border-radius:50%;background:#E6FAF2;filter:blur(40px);z-index:-1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+</style>
+</head>
+<body>
+<div class="blob" style="top:-120px;right:-80px"></div>
+<div class="blob" style="bottom:-160px;left:-120px"></div>
+<main class="wrap">
+  <p><b>Simple Solutions</b> test page</p>
+  <h1>Keep It <em>Warm</em></h1>
+  <p>This is a hidden page for trying the mini game before it goes on the homepage. Tap the small round icon in the bottom left corner, just like a visitor would.</p>
+  <div class="row">
+    <button class="pill" type="button" onclick="document.getElementById('kiw-trigger').click()">Or start it here</button>
+    <a class="pill soft" href="/">Back to the homepage</a>
+  </div>
+  <div class="grid">
+    <div class="glass"><h2>Tap in time</h2><p>Leads slide toward the ring. Tap, or press Space, when one reaches it.</p></div>
+    <div class="glass"><h2>Book calls</h2><p>Five replies in a row books a call. Miss a lead and it goes cold.</p></div>
+    <div class="glass"><h2>Try the end</h2><p>"Let’s talk" should take you to the homepage. Share should copy or share this page.</p></div>
+  </div>
+</main>
+<!--
+  Keep It Warm: hidden game trigger for simplesolutions.marketing
+  Paste this whole block right before </body> on the page you want.
+  It adds a small round icon in the bottom left corner. Clicking it loads the game.
+  The game file is only downloaded when someone clicks, so it adds nothing to page speed.
+-->
+<button type="button" id="kiw-trigger" aria-label="Play a hidden game" title="Psst. Want to play?">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" stroke="#10151C" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle class="kiw-dot" cx="12" cy="10" r="2.6" fill="#3EE0A6"/>
+  </svg>
+</button>
+<style>
+  #kiw-trigger{position:fixed;left:16px;bottom:16px;z-index:50;width:36px;height:36px;padding:0;margin:0;border-radius:50%;
+    border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 4px 14px rgba(16,21,28,.08);display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s,transform .2s}
+  #kiw-trigger:hover,#kiw-trigger:focus-visible{opacity:1;transform:scale(1.08)}
+  #kiw-trigger:focus-visible{outline:3px solid #0B7A55;outline-offset:3px}
+  #kiw-trigger svg{width:18px;height:18px;display:block}
+  #kiw-trigger .kiw-dot{animation:kiwPulse 2.4s ease-in-out infinite}
+  @keyframes kiwPulse{0%,100%{opacity:1}50%{opacity:.3}}
+  @media (prefers-reduced-motion:reduce){#kiw-trigger .kiw-dot{animation:none}}
+</style>
+<script>
+  (function () {
+    var SRC = '/keep-it-warm/keep-it-warm.js';
+    window.KeepItWarmConfig = window.KeepItWarmConfig || {
+      contactUrl: '/#book'                            // the homepage "Let's talk" section
+    };
+    var loading = false;
+    function load(cb) {
+      if (window.KeepItWarm) return cb();
+      if (loading) return;
+      loading = true;
+      var s = document.createElement('script');
+      s.src = SRC; s.async = true;
+      s.onload = function () { loading = false; cb(); };
+      s.onerror = function () { loading = false; };
+      document.head.appendChild(s);
+    }
+    var btn = document.getElementById('kiw-trigger');
+    if (btn) btn.addEventListener('click', function () { load(function () { window.KeepItWarm.open(); }); });
+    // a shared link ending in #keep-it-warm opens the game right away
+    function fromLink() { if (location.hash === '#keep-it-warm') load(function () { if (!window.KeepItWarm.isOpen()) window.KeepItWarm.open(); }); }
+    fromLink();
+    window.addEventListener('hashchange', fromLink);
+  })();
+</script>
+
+</body>
+</html>
