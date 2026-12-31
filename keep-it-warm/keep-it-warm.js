@@ -78,6 +78,19 @@
     '.stats span{font-size:12px;color:rgba(16,21,28,.6)}',
     '.cta{margin:2px 0 14px;padding:14px;border-radius:18px;background:' + C.mintSoft + '}',
     '.cta p{margin:0 0 10px;color:' + C.ink + ';font-weight:600}',
+    '.panel .hint{transition:color .25s}',
+    '.panel .hint.tip{color:' + C.mintDark + ';font-weight:600}',
+    '.card.over{top:50%}',
+    '.card .cx{position:absolute;top:10px;right:10px;width:36px;height:36px}',
+    '.card .cx svg{width:16px;height:16px}',
+    '.report{text-align:left;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(16,21,28,.06)}',
+    '.report h3{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(16,21,28,.6);text-transform:uppercase}',
+    '.report .r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font-size:14px;margin:6px 0}',
+    '.report .r b{font-weight:600;font-variant-numeric:tabular-nums}',
+    '.report .bar{grid-column:1/3;height:6px;border-radius:3px;background:rgba(141,180,226,.35);overflow:hidden}',
+    '.report .bar i{display:block;height:100%;background:' + C.mint + ';border-radius:3px}',
+    '.report .note{margin:10px 0 0;font-size:13px;color:rgba(16,21,28,.62)}',
+    '.insight{margin:0 0 12px;font-size:15px;line-height:1.45;color:' + C.ink + '}',
     '.toast{position:absolute;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-8px);padding:9px 16px;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}',
     '.toast.show{opacity:1;transform:translate(-50%,0)}',
     '.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
@@ -120,8 +133,8 @@
     '<div class="pill toast" data-toast role="status" aria-live="polite"></div>',
     '<div class="card" data-intro>',
     '  <h2>Keep It <em>Warm</em></h2>',
-    '  <p>Leads are coming in. Tap when each one reaches the ring to reply before it goes cold.</p>',
-    '  <p>Five replies in a row books a call.</p>',
+    '  <p>Your ad is bringing in leads. Tap when each one reaches the ring to reply before it goes cold.</p>',
+    '  <p>Five replies in a row books a call. New kinds of leads show up as you go.</p>',
     '  <p class="small">Tap anywhere, or press Space. Esc closes the game.</p>',
     '  <button class="btn" data-start>Start</button>',
     '</div>',
@@ -130,10 +143,12 @@
     '  <p>Your leads will wait for you.</p>',
     '  <button class="btn" data-resume>Resume</button>',
     '</div>',
-    '<div class="card" data-over hidden>',
+    '<div class="card over" data-over hidden>',
+    '  <button class="round cx" data-close aria-label="Close game">' + ICON.close + '</button>',
     '  <h2 data-over-title>Game over</h2>',
-    '  <div class="stats"><div><b data-f-score>0</b><span>Score</span></div><div><b data-f-booked>0</b><span>Booked</span></div><div><b data-f-streak>0</b><span>Best streak</span></div></div>',
-    '  <div class="cta"><p>Want this for your business?</p><a class="btn" data-contact href="#book">Let\u2019s talk</a></div>',
+    '  <div class="stats"><div><b data-f-score>0</b><span>Score</span></div><div><b data-f-booked>0</b><span>Booked</span></div><div><b data-f-replied>0</b><span>Replied</span></div></div>',
+    '  <div class="report" data-report></div>',
+    '  <div class="cta"><p class="insight" data-insight></p><p>Want this for your business?</p><a class="btn" data-contact href="#book">Let\u2019s talk</a></div>',
     '  <div class="row"><button class="btn soft" data-again>Play again</button><button class="btn soft" data-share>Share</button></div>',
     '</div>',
     '<span class="sr" data-live aria-live="polite"></span>',
@@ -144,7 +159,30 @@
   var P0 = ['10001000', '10101000', '10001010', '10100000', '10101010', '10100010'];
   var P1 = ['10101011', '11001000', '10100110', '10110000', '10001011', '11001010'];
   var P2 = ['11101010', '10111010', '11011011', '10110110', '11101110', '10111011'];
-  var TYPES = ['msg', 'call', 'form'];
+  // Hold bars: h starts a follow-up, each - keeps it going one more slot.
+  var PH = ['h---0010', 'h-----00', '10h---00', 'h---1000', '00h-----'];
+
+  // What each kind of lead teaches. Plain words, no numbers or claims.
+  var LEADS = {
+    msg:    { name: 'Messages',       done: 'Instant reply sent', tip: 'New message from your ad. Tap to reply right away.' },
+    call:   { name: 'Missed calls',   done: 'Text-back sent',     tip: 'Missed call. Tap to send a text-back so they hear from you.' },
+    form:   { name: 'Quote requests', done: 'Quote request answered', tip: 'Quote request. Tap to answer it while they are still looking.' },
+    follow: { name: 'Follow-ups',     done: 'Followed up',        tip: 'Follow-up. Hold until the end of the bar so the lead stays warm.' }
+  };
+  var ORDER = ['msg', 'call', 'form', 'follow'];
+  var STAGES = [
+    '',
+    'Calls are coming in too',
+    'Quote requests are coming in',
+    'Follow-ups are in the pipeline',
+    'Ad boost: more leads at once'
+  ];
+  var INSIGHT = {
+    msg: 'Most of the leads you lost were messages. Instant replies answer those right away.',
+    call: 'Most of the leads you lost were missed calls. Missed-call text-back answers those right away.',
+    form: 'Most of the leads you lost were quote requests. Instant replies answer those right away.',
+    follow: 'Most of the leads you lost were follow-ups. A pipeline keeps every lead on track so none get forgotten.'
+  };
 
   var PERFECT = 0.075, GOOD = 0.15, EARLY = 0.34;
 
@@ -164,7 +202,9 @@
     return {
       mode: 'intro', t: 0, score: 0, shown: -1, streak: 0, bestStreak: 0, lives: 3, booked: 0, pipe: 0,
       level: 0, bpm: 92, travel: 2.0, notes: [], beats: [], nextBar: 1.2, bar: 0,
-      fx: [], texts: [], shake: 0, jump: 0, chill: 0, tapFlash: 0, pulse: 0, overAt: 0, readyShown: false
+      fx: [], texts: [], shake: 0, jump: 0, chill: 0, tapFlash: 0, pulse: 0, overAt: 0, readyShown: false,
+      seen: {}, recent: [], ease: 0, holdUntil: 0, keyDown: false, pointers: {}, offs: [],
+      stats: { msg: { n: 0, ok: 0 }, call: { n: 0, ok: 0 }, form: { n: 0, ok: 0 }, follow: { n: 0, ok: 0 } }
     };
   }
 
@@ -214,6 +254,7 @@
     if (!opened) return;
     opened = false;
     cancelAnimationFrame(raf);
+    clearTimeout(tipTimer); clearTimeout(toastTimer);
     unbind();
     if (audio) { try { audio.ctx.close(); } catch (e) {} audio = null; }
     document.documentElement.style.overflow = prevOverflow;
@@ -238,6 +279,7 @@
     L.spawnX = W + 50;
     L.lane = Math.max(24, Math.min(30, panelH * 0.1));
     L.note = W < 500 ? 38 : 44;
+    L.labelY = L.trackY - (L.note * 0.5 + 18) - 26;
     sprites = {};
     cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -260,14 +302,20 @@
 
   function bind() {
     on(window, 'keydown', onKey, true);
-    on(window, 'keyup', function (e) { if (isSpace(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+    on(window, 'keyup', function (e) {
+      if (!isSpace(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      S.keyDown = false; maybeRelease(e.timeStamp);
+    }, true);
+    on(window, 'pointerup', function (e) { if (S.pointers[e.pointerId]) { delete S.pointers[e.pointerId]; maybeRelease(e.timeStamp); } }, true);
+    on(window, 'pointercancel', function (e) { if (S.pointers[e.pointerId]) { delete S.pointers[e.pointerId]; maybeRelease(e.timeStamp); } }, true);
     on(window, 'resize', function () { layout(); seedBg(); });
     on(document, 'visibilitychange', function () { if (document.hidden && S.mode === 'play') pause(); });
     on(window, 'blur', function () { if (S.mode === 'play') pause(); });
-    on(cvs, 'pointerdown', function (e) { e.preventDefault(); if (S.mode === 'play') tap(e.timeStamp); });
+    on(cvs, 'pointerdown', function (e) { e.preventDefault(); if (S.mode === 'play') { S.pointers[e.pointerId] = 1; tap(e.timeStamp); } });
     on(el.tap, 'pointerdown', function (e) {
       e.preventDefault();
-      if (S.mode === 'play') tap(e.timeStamp);
+      if (S.mode === 'play') { S.pointers[e.pointerId] = 1; tap(e.timeStamp); }
       else if (S.mode === 'intro') start();
       else if (S.mode === 'pause') resume();
     });
@@ -302,7 +350,7 @@
     if (isSpace(e)) {
       e.preventDefault(); e.stopPropagation();
       if (e.repeat) return;
-      if (S.mode === 'play') tap(e.timeStamp);
+      if (S.mode === 'play') { S.keyDown = true; tap(e.timeStamp); }
       else if (S.mode === 'intro') start();
       else if (S.mode === 'pause') resume();
       else if (S.mode === 'over' && S.t - S.overAt > 1.2) again();
@@ -322,7 +370,19 @@
   }
 
   /* ---------- flow ---------- */
+  function applyTestLevel() {
+    var lv = +CONFIG._testLevel || 0; if (!lv) return;
+    S.level = lv; S.bar = lv * 8 + 1;
+    S.bpm = lv <= 3 ? 92 + lv * 4 : Math.min(144, 104 + (lv - 3) * 8);
+    S.travel = lv <= 3 ? 2.0 - lv * 0.05 : Math.max(1.15, 1.85 - (lv - 3) * 0.12);
+  }
+  function resetHint() {
+    clearTimeout(tipTimer);
+    var h = el.panel && el.panel.querySelector('.hint');
+    if (h) { h.textContent = 'Tap in time to reply before leads go cold'; h.classList.remove('tip'); }
+  }
   function start() {
+    applyTestLevel();
     ensureAudio();
     el.intro.hidden = true;
     S.mode = 'play';
@@ -331,6 +391,8 @@
   }
   function pause() {
     S.mode = 'pause'; el.pause.hidden = false;
+    S.keyDown = false; S.pointers = {};
+    var hn = holding(); if (hn) dropHold(hn);
     if (audio) audio.ctx.suspend && audio.ctx.suspend();
     setTimeout(function () { var b = $('[data-resume]'); if (b) b.focus({ preventScroll: true }); }, 30);
   }
@@ -344,57 +406,89 @@
     el.over.hidden = true;
     S = fresh();
     S.mode = 'play';
+    applyTestLevel(); resetHint();
     ensureAudio();
     root.focus({ preventScroll: true });
   }
   function gameOver() {
     S.mode = 'over'; S.overAt = S.t;
-    S.notes = S.notes.filter(function (n) { return n.st !== 'live'; });
+    S.notes = S.notes.filter(function (n) { return n.st !== 'live' && n.st !== 'holding'; });
     best = Math.max(best, S.score);
     $('[data-f-score]').textContent = S.score;
     $('[data-f-booked]').textContent = S.booked;
-    $('[data-f-streak]').textContent = S.bestStreak;
+    var tot = 0, ok = 0, worst = null, worstLost = 0, rows = '';
+    ORDER.forEach(function (k) {
+      var st = S.stats[k]; if (!st.n) return;
+      tot += st.n; ok += st.ok;
+      var lost = st.n - st.ok;
+      if (lost > worstLost) { worstLost = lost; worst = k; }
+      rows += '<div class="r"><span>' + LEADS[k].name + '</span><b>' + st.ok + ' of ' + st.n + '</b><span class="bar"><i style="width:' + Math.round(st.ok / st.n * 100) + '%"></i></span></div>';
+    });
+    var avg = S.offs.length ? Math.round(S.offs.reduce(function (a, b) { return a + b; }, 0) / S.offs.length) : 0;
+    var note = S.offs.length ? 'Your taps landed ' + avg + ' ms from the beat on average. Best streak: ' + S.bestStreak + '.' : '';
+    $('[data-report]').innerHTML = '<h3>Your pipeline</h3>' + rows + (note ? '<p class="note">' + note + '</p>' : '');
+    $('[data-f-replied]').textContent = tot ? Math.round(ok / tot * 100) + '%' : '0%';
+    $('[data-insight]').textContent = worst ? INSIGHT[worst] : '';
+    S.report = { leads: tot, replied: ok, avgMs: avg, worst: worst };
     $('[data-over-title]').innerHTML = S.booked > 0 ? 'You booked <em>' + S.booked + (S.booked === 1 ? ' call' : ' calls') + '</em>' : 'The leads went <em>cold</em>';
     el.over.hidden = false;
-    announce('Game over. Score ' + S.score + '. Booked ' + S.booked + '.');
+    announce('Game over. Score ' + S.score + '. Booked ' + S.booked + '. Replied to ' + ok + ' of ' + tot + ' leads.');
     setTimeout(function () { var b = $('[data-again]'); if (b && opened) b.focus({ preventScroll: true }); }, 50);
   }
 
   /* ---------- chart ---------- */
+  function typesFor(lv) { return lv < 1 ? ['msg'] : lv < 2 ? ['msg', 'call'] : ['msg', 'call', 'form']; }
+  function accuracy() {
+    if (S.recent.length < 8) return -1;
+    var sum = 0; for (var i = 0; i < S.recent.length; i++) sum += S.recent[i];
+    return sum / S.recent.length;
+  }
   function genBar() {
     var slot = 60 / S.bpm / 2;
-    var t0 = S.nextBar, pat;
+    var t0 = S.nextBar, pat, lv = S.level;
     if (S.bar === 0) pat = '00000000';
     else if (S.bar % 8 === 0) pat = '10001000';
     else {
-      var lv = S.level, pool;
-      if (lv < 2) pool = P0;
-      else if (lv < 4) pool = P0.concat(P1);
-      else if (lv < 6) pool = P1.concat(P2);
-      else pool = P1.concat(P2, P2);
-      pat = pool[(Math.random() * pool.length) | 0];
+      // smarter pacing: base difficulty from the level, nudged by how the player is doing
+      var tier = lv < 3 ? 0 : lv < 4 ? (Math.random() < 0.5 ? 0 : 1) : lv < 6 ? 1 : (Math.random() < 0.4 ? 1 : 2);
+      var acc = accuracy();
+      if (acc >= 0.92) tier++;
+      if (acc >= 0 && acc < 0.6) tier--;
+      if (S.ease > 0) { tier--; S.ease--; }
+      tier = Math.max(0, Math.min(2, tier));
+      var pool = tier === 0 ? P0 : tier === 1 ? P1 : P2;
+      pat = (lv >= 3 && Math.random() < (lv >= 4 ? 0.3 : 0.4)) ? PH[(Math.random() * PH.length) | 0] : pool[(Math.random() * pool.length) | 0];
     }
+    var kinds = typesFor(lv);
     for (var i = 0; i < 8; i++) {
-      var t = t0 + i * slot;
+      var t = t0 + i * slot, c = pat.charAt(i);
       S.beats.push({ t: t, kind: i % 2 ? 'hat' : (i % 4 ? 'kick2' : 'kick'), bar: i === 0, travel: S.travel, sched: false });
-      if (pat.charAt(i) === '1') S.notes.push({ t: t, type: TYPES[(Math.random() * 3) | 0], st: 'live', at: 0, travel: S.travel, sched: false, dy: 0 });
+      if (c === '1') S.notes.push({ t: t, type: kinds[(Math.random() * kinds.length) | 0], st: 'live', at: 0, travel: S.travel, sched: false });
+      else if (c === 'h') {
+        var len = 1; while (pat.charAt(i + len) === '-') len++;
+        S.notes.push({ t: t, end: t + (len - 1) * slot, hold: true, type: 'follow', st: 'live', at: 0, travel: S.travel, sched: false });
+      }
     }
     S.nextBar = t0 + 8 * slot;
     S.bar++;
-    var lvl = Math.floor(S.bar / 10);
+    var lvl = Math.floor(S.bar / 8);
     if (lvl !== S.level) {
       S.level = lvl;
-      S.bpm = Math.min(144, 92 + lvl * 8);
-      S.travel = Math.max(1.15, 2.0 - lvl * 0.14);
-      if (lvl > 0) S.pendingToast = { at: t0 + 8 * slot, text: 'Leads are coming in faster' };
+      S.bpm = lvl <= 3 ? 92 + lvl * 4 : Math.min(144, 104 + (lvl - 3) * 8);
+      S.travel = lvl <= 3 ? 2.0 - lvl * 0.05 : Math.max(1.15, 1.85 - (lvl - 3) * 0.12);
+      var msg = lvl < STAGES.length ? STAGES[lvl] : 'Leads are coming in faster';
+      if (msg) S.pendingToast = { at: t0 + 8 * slot, text: msg };
     }
   }
 
   function posX(t, travel) { return L.targetX + (t - S.t) / travel * (L.spawnX - L.targetX); }
 
   /* ---------- input ---------- */
+  function inputTime(stamp) { return S.t + Math.max(0, Math.min(0.05, ((stamp || performance.now()) - lastReal) / 1000)); }
+  function holding() { for (var i = 0; i < S.notes.length; i++) if (S.notes[i].st === 'holding') return S.notes[i]; return null; }
+
   function tap(stamp) {
-    var tt = S.t + Math.max(0, Math.min(0.05, ((stamp || performance.now()) - lastReal) / 1000));
+    var tt = inputTime(stamp);
     S.tapFlash = 1;
     el.tap.classList.add('hit');
     setTimeout(function () { if (el.tap) el.tap.classList.remove('hit'); }, 90);
@@ -408,20 +502,54 @@
     }
     if (!bestN) return;
     var ad = Math.abs(bestD);
-    if (ad <= GOOD) hit(bestN, ad <= PERFECT);
-    else if (bestD > 0 && bestD <= EARLY) {
+    if (ad <= GOOD) {
+      S.offs.push(Math.round(ad * 1000));
+      if (bestN.hold) {
+        bestN.st = 'holding'; bestN.perfect = ad <= PERFECT; bestN.off = -bestD;
+        floatText('Hold it', L.targetX, L.labelY, C.mintDark, 13, false, timing(-bestD));
+        sfx('good');
+        // a quick tap with nothing held down any more ends the follow-up early
+        if (!S.keyDown && !anyPointer()) setTimeout(function () { maybeRelease(); }, 0);
+      } else hit(bestN, ad <= PERFECT, -bestD);
+    } else if (bestD > 0 && bestD <= EARLY) {
       S.streak = 0; S.pipe = 0;
-      floatText('Too early', L.targetX, L.trackY - 46, '#6b7480', 13);
+      floatText('Too early', L.targetX, L.labelY, '#6b7480', 13);
       sfx('early');
     }
   }
 
-  function hit(n, perfect) {
+  function anyPointer() { for (var k in S.pointers) return true; return false; }
+  function maybeRelease(stamp) {
+    if (S.mode !== 'play' || S.keyDown || anyPointer()) return;
+    var n = holding(); if (!n) return;
+    if (inputTime(stamp) >= n.end - GOOD) hit(n, n.perfect, n.off);
+    else dropHold(n);
+  }
+  function dropHold(n) {
+    n.st = 'dropped'; n.at = S.t;
+    count(n, false);
+    S.streak = 0; S.pipe = 0; S.score += 20;
+    floatText('Follow-up stopped early', L.targetX + 30, L.labelY, C.coldDark, 13);
+    sfx('early');
+  }
+
+  function timing(off) {
+    var ms = Math.round(Math.abs(off) * 1000);
+    return ms < 12 ? 'on the beat' : ms + ' ms ' + (off < 0 ? 'early' : 'late');
+  }
+  function count(n, ok) {
+    var st = S.stats[n.type]; st.n++; if (ok) st.ok++;
+    S.recent.push(ok ? 1 : 0); if (S.recent.length > 12) S.recent.shift();
+  }
+
+  function hit(n, perfect, off) {
+    var wasHold = n.st === 'holding';
     n.st = 'hit'; n.at = S.t; n.x0 = L.targetX;
+    count(n, true);
     S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); S.pipe++;
     var mult = Math.min(4, 1 + Math.floor(S.streak / 10));
-    S.score += (perfect ? 100 : 60) * mult;
-    floatText(perfect ? 'Instant reply' : 'Replied', L.targetX, L.trackY - 48, C.mintDark, perfect ? 15 : 13);
+    S.score += ((perfect ? 100 : 60) + (wasHold ? 120 : 0)) * mult;
+    floatText(LEADS[n.type].done, L.targetX, L.labelY, C.mintDark, perfect ? 15 : 13, false, wasHold ? 'held to the end' : timing(off || 0));
     burst(L.targetX, L.trackY, perfect ? 14 : 8, C.mint);
     if (perfect) S.jump = 1;
     sfx(perfect ? 'perfect' : 'good');
@@ -438,18 +566,30 @@
 
   function miss(n) {
     n.st = 'miss'; n.at = S.t;
-    S.streak = 0; S.pipe = 0; S.lives--;
+    count(n, false);
+    S.streak = 0; S.pipe = 0; S.lives--; S.ease = 2;
     S.shake = reduced ? 0 : 1; S.chill = 1;
-    floatText('Lead went cold', L.targetX + 20, L.trackY - 48, C.coldDark, 14);
+    floatText('Lead went cold', L.targetX + 20, L.labelY, C.coldDark, 14);
     sfx('miss');
     announce('Lead went cold. ' + S.lives + (S.lives === 1 ? ' life' : ' lives') + ' left.');
     if (S.lives <= 0) { S.mode = 'ending'; S.endAt = S.t + 0.9; }
   }
 
+  var tipTimer = 0;
+  function showTip(type) {
+    var h = el.panel && el.panel.querySelector('.hint'); if (!h) return;
+    h.textContent = LEADS[type].tip; h.classList.add('tip');
+    announce(LEADS[type].tip);
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () { if (h) { h.textContent = 'Tap in time to reply before leads go cold'; h.classList.remove('tip'); } }, 4200);
+  }
+
   /* ---------- fx ---------- */
-  function floatText(text, x, y, color, size, big) {
+  function floatText(text, x, y, color, size, big, sub) {
     if (!big) S.texts = S.texts.filter(function (t) { return t.big || Math.abs(t.x - x) > 60; });
-    S.texts.push({ text: text, x: x, y: y, color: color, size: size, big: !!big, born: S.t, life: big ? 1.1 : 0.75 });
+    // keep labels on screen near the ring
+    if (!big) { ctx.font = '600 ' + size + 'px ' + SANS; var half = ctx.measureText(text).width / 2 + 14; x = Math.max(half + 6, Math.min(L.W - half - 6, x)); }
+    S.texts.push({ text: text, sub: sub || '', x: x, y: y, color: color, size: size, big: !!big, born: S.t, life: big ? 1.1 : (sub ? 0.95 : 0.75) });
     if (S.texts.length > 12) S.texts.shift();
   }
   function burst(x, y, n, color, confetti) {
@@ -537,7 +677,7 @@
   function share() {
     var url = shareUrl();
     var text = CONFIG.shareText;
-    if (S && S.mode === 'over' && S.score > 0) text = 'I scored ' + S.score + ' and booked ' + S.booked + (S.booked === 1 ? ' call' : ' calls') + ' in Keep It Warm. Can you beat it?';
+    if (S && S.mode === 'over' && S.report && S.report.leads) text = 'I replied to ' + S.report.replied + ' of ' + S.report.leads + ' leads and booked ' + S.booked + (S.booked === 1 ? ' call' : ' calls') + ' in Keep It Warm. Can you beat it?';
     if (navigator.share) {
       navigator.share({ title: CONFIG.shareTitle, text: text, url: url }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
@@ -573,7 +713,7 @@
     if (S.mode === 'play' && !guard.lite && S.t > 1 && ms < 400) {
       guard.n++; guard.sum += ms;
       if (guard.n >= 60) {
-        if (guard.sum / guard.n > 22) { guard.lite = true; root.classList.add('lite'); }
+        if (guard.sum / guard.n > 19) { guard.lite = true; root.classList.add('lite'); }
         guard.n = 0; guard.sum = 0;
       }
     }
@@ -600,7 +740,7 @@
     var maxTravel = 2.2;
     while (S.nextBar - S.t < maxTravel + 0.6) genBar();
     if (S.pendingToast && S.t >= S.pendingToast.at) { toast(S.pendingToast.text); S.pendingToast = null; }
-    if (!S.readyShown && S.t > 0.25) { S.readyShown = true; floatText('Get ready', L.W / 2, L.trackY - 60, C.mintDark, 16); }
+    if (!S.readyShown && S.t > 0.25) { S.readyShown = true; floatText('Get ready', L.W / 2, L.trackY - 60, C.mintDark, 16); toast('Your ad is live. Leads are coming in.'); }
 
     // audio lookahead
     if (audio && audio.ctx.state === 'running') {
@@ -621,17 +761,21 @@
       var bb = S.beats[i];
       if (!bb.pulsed && bb.kind === 'kick' && bb.t <= S.t) { bb.pulsed = true; S.pulse = 1; }
     }
-    // judge misses
+    // judge misses, finish follow-ups, and explain each new kind of lead the first time it shows
     if (S.mode === 'play') {
       for (i = 0; i < S.notes.length; i++) {
         var n = S.notes[i];
-        if (n.st === 'live' && S.t - n.t > GOOD) miss(n);
+        if (n.st === 'live' && !S.seen[n.type] && posX(n.t, n.travel) < L.W - 30) { S.seen[n.type] = true; showTip(n.type); }
+        if (n.st === 'holding' && S.t >= n.end) hit(n, n.perfect, n.off);
+        else if (n.st === 'live' && S.t - n.t > GOOD) miss(n);
         if (S.mode !== 'play') break;
       }
     }
     // clean up
     while (S.beats.length && posX(S.beats[0].t, S.beats[0].travel) < -40) S.beats.shift();
-    while (S.notes.length && S.notes[0].st !== 'live' && S.t - S.notes[0].at > 1.2) S.notes.shift();
+    while (S.notes.length && S.notes[0].st !== 'live' && S.notes[0].st !== 'holding' && S.t - S.notes[0].at > 1.2 + (S.notes[0].hold ? S.notes[0].end - S.notes[0].t : 0)) S.notes.shift();
+    var hn = holding();
+    if (hn && !reduced && Math.random() < 0.5) S.fx.push({ x: L.targetX + 10, y: L.trackY + (Math.random() - 0.5) * 16, vx: -40 - Math.random() * 60, vy: -60 - Math.random() * 60, life: 0.45, born: S.t, c: C.mint, r: 1.5 + Math.random() * 1.5 });
     for (i = S.fx.length - 1; i >= 0; i--) {
       var f = S.fx[i]; f.vy += 520 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += dt * 8;
       if (S.t - f.born > f.life) S.fx.splice(i, 1);
@@ -709,6 +853,10 @@
         ctx.strokeText(t.text, 0, 0);
       }
       ctx.fillStyle = t.color; ctx.fillText(t.text, 0, 0);
+      if (t.sub) {
+        ctx.font = '500 11px ' + SANS; ctx.fillStyle = 'rgba(16,21,28,0.55)';
+        ctx.fillText(t.sub, 0, t.size + 6);
+      }
       ctx.restore();
     }
     ctx.globalAlpha = 1;
@@ -742,6 +890,20 @@
     if (S.tapFlash > 0) { ctx.globalAlpha = S.tapFlash * 0.35; ctx.fillStyle = C.mint; ctx.beginPath(); ctx.arc(tx, y, R, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
   }
 
+  function drawHoldBar(x0, x1, y, cold, a, live) {
+    var h = L.note * 0.46;
+    if (x1 < x0) return;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = cold ? 'rgba(141,180,226,0.32)' : (live ? 'rgba(62,224,166,0.42)' : 'rgba(62,224,166,0.28)');
+    rr(x0, y - h / 2, Math.max(h, x1 - x0 + h / 2), h, h / 2); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = cold ? C.cold : C.mint; ctx.stroke();
+    // little dots mark the days of a follow-up sequence
+    ctx.fillStyle = cold ? C.coldDark : C.mintDark;
+    var step = Math.max(40, L.note * 1.25);
+    for (var x = x1; x > x0 + L.note * 0.6; x -= step) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.283); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+
   function drawNotes() {
     var y = L.trackY, s = L.note;
     for (var i = 0; i < S.notes.length; i++) {
@@ -749,9 +911,14 @@
       if (n.st === 'live') {
         x = posX(n.t, n.travel);
         if (x > L.W + s) continue;
+        if (n.hold) drawHoldBar(x, posX(n.end, n.travel), y, false, 1, false);
         var near = Math.max(0, 1 - Math.abs(x - L.targetX) / 120);
         sc = 1 + near * 0.08;
         if (x < L.targetX) cold = Math.min(1, (L.targetX - x) / 60);
+      } else if (n.st === 'holding') {
+        x = L.targetX;
+        drawHoldBar(x, Math.max(x, posX(n.end, n.travel)), y, false, 1, true);
+        sc = 1.06 + Math.sin(S.t * 18) * 0.03;
       } else if (n.st === 'hit') {
         var k = Math.min(1, (S.t - n.at) / 0.5), e = 1 - Math.pow(1 - k, 3);
         x = n.x0 + (L.pipeX - n.x0) * e;
@@ -760,12 +927,15 @@
         if (k >= 1) continue;
       } else {
         var m = S.t - n.at;
-        x = posX(n.t, n.travel); yy = y + m * m * 260; cold = 1; a = Math.max(0, 1 - m / 0.9);
+        x = n.st === 'dropped' ? L.targetX - m * 120 : posX(n.t, n.travel);
+        yy = y + m * m * 260; cold = 1; a = Math.max(0, 1 - m / 0.9);
         if (a <= 0) continue;
+        if (n.hold) drawHoldBar(x, posX(n.end, n.travel), yy, true, a, false);
       }
       drawLead(n.type, x, yy, s * sc, a, cold, n.st === 'hit');
     }
   }
+
 
   // Lead cards are drawn once into small images, then stamped each frame. Much cheaper than live shadows.
   var sprites = {};
@@ -809,6 +979,12 @@
       rr(-9 * u, -10 * u, 12 * u, 20 * u, 3 * u, g); g.stroke();
       g.beginPath(); g.moveTo(-5 * u, 6 * u); g.lineTo(-1 * u, 6 * u); g.stroke();
       g.beginPath(); g.moveTo(5 * u, -8 * u); g.lineTo(10 * u, -3 * u); g.moveTo(10 * u, -8 * u); g.lineTo(5 * u, -3 * u); g.stroke();
+    } else if (type === 'follow') {
+      // circular arrow: a follow-up that comes back around
+      g.beginPath(); g.arc(0, 0, 8 * u, -0.4, Math.PI * 1.45); g.stroke();
+      var ex = Math.cos(-0.4) * 8 * u, ey = Math.sin(-0.4) * 8 * u;
+      g.beginPath(); g.moveTo(ex - 5 * u, ey - 1 * u); g.lineTo(ex + 0.5 * u, ey + 0.5 * u); g.lineTo(ex + 1.5 * u, ey - 5 * u); g.stroke();
+      g.beginPath(); g.arc(0, 0, 2 * u, 0, 6.283); g.fill();
     } else {
       rr(-8 * u, -10 * u, 16 * u, 20 * u, 3 * u, g); g.stroke();
       g.beginPath(); g.moveTo(-4 * u, -4 * u); g.lineTo(4 * u, -4 * u); g.moveTo(-4 * u, 1 * u); g.lineTo(4 * u, 1 * u); g.moveTo(-4 * u, 6 * u); g.lineTo(1 * u, 6 * u); g.stroke();
@@ -881,6 +1057,8 @@
     _stats: function () {
       return S ? { mode: S.mode, t: S.t, score: S.score, lives: S.lives, booked: S.booked, streak: S.streak, level: S.level, bpm: S.bpm,
         next: S.notes.filter(function (n) { return n.st === 'live'; }).map(function (n) { return n.t; }).slice(0, 6),
+        nextNotes: S.notes.filter(function (n) { return n.st === 'live' || n.st === 'holding'; }).slice(0, 6).map(function (n) { return { t: n.t, end: n.end || 0, hold: !!n.hold, type: n.type, st: n.st }; }),
+        seen: Object.keys(S.seen), stats: S.stats, report: S.report || null,
         frames: frameStats, lite: guard.lite } : null;
     }
   };
